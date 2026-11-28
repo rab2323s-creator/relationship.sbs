@@ -3,6 +3,23 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "is-character-ai-cheating",
+  title: "Is Character AI Cheating in a Relationship? 12 Examples",
+  excerpt: "Is using Character AI cheating? Compare 12 real-life scenarios, fictional roleplay, AI romance and secrecy. Check your relationship boundaries with a private decision tool.",
+  date: "2026-11-28",
+  readingMinutes: 15,
+  tags: [
+    "Is Character AI Cheating",
+    "Character AI Roleplay",
+    "AI Relationships",
+    "Relationship Boundaries"
+  ],
+  category: "Dating & Relationships",
+  cover: "/assets/images/blog/is-character-ai-cheating/fiction-or-connection.svg",
+  featured: true
+},
+
+{
   slug: "we-made-plans-and-he-never-texted",
   title: "We Made Plans and He Never Texted: Confirm or Move On?",
   excerpt: "We made plans and he never texted? Find out if your date is still on, when to confirm, what to text, and when to make other plans. Includes 16 example texts.",
