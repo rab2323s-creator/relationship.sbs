@@ -11,6 +11,17 @@ permissions:
   contents: write
 
 jobs:
+  chatgpt-refusal-focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Verify ChatGPT refusal article, schema and context checker at four viewports
+        run: node scripts/test_chatgpt_refusal_browser.mjs
+
   character-ai-focused:
     runs-on: ubuntu-latest
     timeout-minutes: 6

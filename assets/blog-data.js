@@ -3,6 +3,23 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "why-chatgpt-refuses-cheating-messages",
+  title: "Why Does ChatGPT Refuse to Help With Cheating in a Relationship?",
+  excerpt: "ChatGPT says it can't help write a message that facilitates cheating in a relationship? Learn what the refusal means, what it cannot prove and how to respond.",
+  date: "2026-11-28",
+  readingMinutes: 15,
+  tags: [
+    "ChatGPT Refusal",
+    "ChatGPT Cheating Messages",
+    "AI Relationship Advice",
+    "Relationship Trust"
+  ],
+  category: "Dating & Relationships",
+  cover: "/assets/images/blog/why-chatgpt-refuses-cheating-messages/a-refusal-is-not-a-verdict.svg",
+  featured: true
+},
+
+{
   slug: "is-character-ai-cheating",
   title: "Is Character AI Cheating in a Relationship? 12 Examples",
   excerpt: "Is using Character AI cheating? Compare 12 real-life scenarios, fictional roleplay, AI romance and secrecy. Check your relationship boundaries with a private decision tool.",
