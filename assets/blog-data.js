@@ -3,6 +3,23 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "we-made-plans-and-he-never-texted",
+  title: "We Made Plans and He Never Texted: Confirm or Move On?",
+  excerpt: "We made plans and he never texted? Find out if your date is still on, when to confirm, what to text, and when to make other plans. Includes 16 example texts.",
+  date: "2026-11-28",
+  readingMinutes: 14,
+  tags: [
+    "We Made Plans and He Never Texted",
+    "Confirm a Date",
+    "Date Confirmation Text",
+    "Day of the Date and No Text"
+  ],
+  category: "Dating & Relationships",
+  cover: "/assets/images/blog/we-made-plans-and-he-never-texted/the-empty-calendar-slot.svg",
+  featured: true
+},
+
+{
   slug: "what-to-text-after-a-first-date",
   title: "What to Text After a First Date: 35 Examples for Every Situation",
   excerpt: "What to text after a first date? Get 35 copy-ready follow-up texts for a great, awkward or uncertain date, plus research on when to text and who goes first.",
