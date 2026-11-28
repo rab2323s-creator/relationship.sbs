@@ -18,18 +18,63 @@ const server=http.createServer((req,res)=>{
  res.end(fs.readFileSync(f));
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
-const profile=fs.mkdtempSync(path.join(os.tmpdir(),'platonic-chrome-'));
-const child=spawn(exe,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
-let ws;const delay=ms=>new Promise(r=>setTimeout(r,ms));
+let profile,child,ws;const delay=ms=>new Promise(r=>setTimeout(r,ms));
+async function stopBrowser(){
+ if(ws){try{ws.close()}catch{}ws=undefined}
+ if(child&&child.exitCode===null&&child.signalCode===null){
+  child.kill('SIGTERM');
+  for(let i=0;i<20&&child.exitCode===null&&child.signalCode===null;i++)await delay(100);
+  if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL');
+ }
+ child=undefined;
+ if(profile){try{fs.rmSync(profile,{recursive:true,force:true})}catch{}profile=undefined}
+}
+async function startBrowser(){
+ const failures=[];
+ for(let attempt=1;attempt<=3;attempt++){
+  profile=fs.mkdtempSync(path.join(os.tmpdir(),'platonic-chrome-'));
+  let stderr='',spawnError;
+  child=spawn(exe,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--no-first-run','--no-default-browser-check','--disable-background-networking','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe']});
+  child.stderr.on('data',v=>{stderr=(stderr+v.toString()).slice(-5000)});
+  child.on('error',e=>{spawnError=e});
+  const portFile=path.join(profile,'DevToolsActivePort');
+  try{
+   const deadline=Date.now()+30000;
+   while(Date.now()<deadline){
+    if(spawnError)throw spawnError;
+    if(child.exitCode!==null||child.signalCode!==null)throw Error('Chrome exited: '+child.exitCode+'/'+child.signalCode);
+    if(fs.existsSync(portFile)){
+     try{
+      const port=fs.readFileSync(portFile,'utf8').split('\n')[0];
+      if(!/^\d+$/.test(port))throw Error('Incomplete port file');
+      const response=await fetch('http://127.0.0.1:'+port+'/json/list',{signal:AbortSignal.timeout(2000)});
+      if(!response.ok)throw Error('DevTools HTTP '+response.status);
+      const target=(await response.json()).find(t=>t.type==='page'&&t.webSocketDebuggerUrl);
+      if(target){
+       ws=new WebSocket(target.webSocketDebuggerUrl);
+       await new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(Error('WebSocket startup timeout')),5000);
+        ws.addEventListener('open',()=>{clearTimeout(timer);resolve()},{once:true});
+        ws.addEventListener('error',()=>{clearTimeout(timer);reject(Error('WebSocket startup error'))},{once:true});
+       });
+       console.log('Chrome DevTools connected on launch attempt',attempt);
+       return;
+      }
+     }catch(e){if(ws){try{ws.close()}catch{}ws=undefined}}
+    }
+    await delay(200);
+   }
+   throw Error('Chrome DevTools did not become ready within 30 seconds');
+  }catch(e){
+   const info='Launch '+attempt+': '+String(e)+'\n'+stderr;
+   failures.push(info);console.warn(info);
+   await stopBrowser();
+  }
+ }
+ throw Error('Chrome startup failed after 3 attempts:\n'+failures.join('\n'));
+}
 try{
- const portFile=path.join(profile,'DevToolsActivePort');
- for(let i=0;i<100&&!fs.existsSync(portFile);i++)await delay(100);
- assert.ok(fs.existsSync(portFile),'Chrome DevTools port');
- const port=fs.readFileSync(portFile,'utf8').split('\n')[0];
- const targets=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
- const target=targets.find(t=>t.type==='page');assert.ok(target,'Chrome page target');
- ws=new WebSocket(target.webSocketDebuggerUrl);
- await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true})});
+ await startBrowser();
  let id=0;const pending=new Map();const errors=[];
  ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result)}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text)});
  function send(method,params={}){return new Promise((resolve,reject)=>{const key=++id;pending.set(key,{resolve,reject});ws.send(JSON.stringify({id:key,method,params}));setTimeout(()=>{if(pending.delete(key))reject(Error('Timeout '+method))},10000).unref()})}
@@ -45,4 +90,4 @@ try{
   const result=await send('Runtime.evaluate',{returnByValue:true,expression:`(()=>{const issues=[];const a=document.querySelector(".pd-article"),im=document.querySelector(".pd-hero");if(!im.complete||im.naturalWidth!==1200)issues.push("hero");if(a.scrollWidth>a.clientWidth+3||document.documentElement.scrollWidth>document.documentElement.clientWidth+3)issues.push("overflow");if(document.querySelectorAll(".pd-idea").length!==15)issues.push("ideas");for(const el of document.querySelectorAll("a[href^='#']"))if(!document.getElementById(el.getAttribute("href").slice(1)))issues.push("anchor "+el.href);for(const d of document.querySelectorAll(".digital-faq details")){d.querySelector("summary").click();if(!d.open)issues.push("FAQ");d.querySelector("summary").click();if(d.open)issues.push("FAQ close")}const cols=getComputedStyle(document.querySelector(".pd-ideas")).gridTemplateColumns.split(" ").length;if(cols!==(innerWidth<=710?1:2))issues.push("grid");const table=document.querySelector(".pd-table");if(table.scrollWidth>table.clientWidth+3)issues.push("table overflow");if(document.querySelectorAll("h1").length!==1)issues.push("H1");return {width:innerWidth,clientWidth:document.documentElement.clientWidth,screenWidth:screen.width,issues,overflow:[...document.querySelectorAll("body *")].filter(e=>e.getBoundingClientRect().right>document.documentElement.clientWidth+3 && getComputedStyle(e).position!=="fixed").slice(0,12).map(e=>[e.tagName,e.className?.baseVal||e.className,Math.round(e.getBoundingClientRect().right)])}})()`});
   assert.ok(!result.exceptionDetails,JSON.stringify(result.exceptionDetails));const r=result.result.value;console.log('Platonic date Chromium',width,JSON.stringify(r));assert.equal(r.width,width,JSON.stringify(r));assert.ok(mobile?r.clientWidth===width:r.clientWidth<=width&&width-r.clientWidth<=20,JSON.stringify(r));assert.deepEqual(r.issues,[]);assert.deepEqual(errors,[]);
  }
-}finally{if(ws)ws.close();child.kill();server.close();await delay(300);try{fs.rmSync(profile,{recursive:true,force:true})}catch{}}
+}finally{await stopBrowser();await new Promise(r=>server.close(r))}
