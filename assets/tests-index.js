@@ -1,5 +1,15 @@
 /* tests-index.js — lightweight home index */
 window.TEST_INDEX = [
+{
+  "id": "best_friend_feelings_quiz",
+  "slug": "am-i-in-love-with-my-best-friend-quiz",
+  "title": "Am I in Love With My Best Friend? Free 20-Question Quiz",
+  "blurb": "20 private questions, four independent feeling indicators and five reflection profiles. Explore romantic wishes toward one close friend without identity labels.",
+  "time": "4–6 min",
+  "guide": "/blog/in-love-with-same-sex-best-friend/",
+  "intent": "quiz"
+},
+
   {
     "id": "social_preference_quiz",
     "slug": "introvert-or-extrovert-quiz",
