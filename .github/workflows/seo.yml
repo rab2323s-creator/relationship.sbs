@@ -11,6 +11,17 @@ permissions:
   contents: write
 
 jobs:
+  first-date-text-focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Verify 35 texts, schema, links, copy buttons and mobile and desktop Chromium
+        run: node scripts/test_first_date_text_browser.mjs
+
   platonic-date-focused:
     runs-on: ubuntu-latest
     timeout-minutes: 5

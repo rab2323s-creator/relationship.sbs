@@ -3,6 +3,23 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "what-to-text-after-a-first-date",
+  title: "What to Text After a First Date: 35 Examples for Every Situation",
+  excerpt: "What to text after a first date? Get 35 copy-ready follow-up texts for a great, awkward or uncertain date, plus research on when to text and who goes first.",
+  date: "2026-11-28",
+  readingMinutes: 16,
+  tags: [
+    "What to Text After a First Date",
+    "Texting After First Date",
+    "First Date Follow-Up Text",
+    "When to Text After a First Date"
+  ],
+  category: "Dating & Relationships",
+  cover: "/assets/images/blog/what-to-text-after-a-first-date/the-message-after-midnight.svg",
+  featured: true
+},
+
+{
   slug: "platonic-date-meaning",
   title: "What Is a Platonic Date? Meaning, 15 Ideas & Boundaries",
   excerpt: "What is a platonic date? Learn the meaning of platonic dating, how it differs from a romantic date, 15 friend-date ideas, invitation texts and clear boundaries.",
