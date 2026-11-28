@@ -11,6 +11,17 @@ permissions:
   contents: write
 
 jobs:
+  date-confirmation-focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Verify date confirmation article, links, copy controls and decision tool on all viewports
+        run: node scripts/test_date_confirmation_browser.mjs
+
   first-date-text-focused:
     runs-on: ubuntu-latest
     timeout-minutes: 6
