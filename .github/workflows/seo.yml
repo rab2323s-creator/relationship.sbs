@@ -11,6 +11,17 @@ permissions:
   contents: write
 
 jobs:
+  platonic-date-focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Verify article, schema, links and mobile and desktop Chromium
+        run: node scripts/test_platonic_date_browser.mjs
+
   elope-wedding-focused:
     runs-on: ubuntu-latest
     timeout-minutes: 8

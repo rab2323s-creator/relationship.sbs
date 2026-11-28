@@ -3,6 +3,23 @@
 
 window.BLOG_POSTS = [
 {
+  "slug": "platonic-date-meaning",
+  "title": "What Is a Platonic Date? Meaning, 15 Ideas & Boundaries",
+  "excerpt": "What is a platonic date? Learn the meaning of platonic dating, how it differs from a romantic date, 15 friend-date ideas, invitation texts and clear boundaries.",
+  "date": "2026-11-28",
+  "readingMinutes": 12,
+  "tags": [
+    "Platonic Date",
+    "Platonic Date Meaning",
+    "Platonic Dating",
+    "Friend Date Ideas"
+  ],
+  "category": "Friendship & Boundaries",
+  "cover": "/assets/images/blog/platonic-date-meaning/two-tickets-no-expectations.svg",
+  "featured": false
+},
+
+{
   slug: "birthday-wishes-for-boyfriend",
   title: "150 Birthday Wishes for Your Boyfriend: Romantic, Heartfelt, Funny & Long-Distance Messages",
   excerpt: "Find 150 birthday wishes for your boyfriend: heart-touching, romantic, funny, short and long-distance messages. Personalize and copy yours for free.",
