@@ -1,6 +1,16 @@
 /* tests-index.js — lightweight home index */
 window.TEST_INDEX = [
 {
+  "id": "gaslighting_test",
+  "slug": "gaslighting-test",
+  "title": "Gaslighting Test: Am I Being Gaslighted? Free 18-Question Quiz",
+  "blurb": "18 questions about reality-undermining behavior, self-trust and safety. Four indicators and private educational results.",
+  "time": "4–6 min",
+  "guide": "/blog/gaslighting-in-relationships/",
+  "intent": "quiz"
+},
+
+{
   "id": "best_friend_feelings_quiz",
   "slug": "am-i-in-love-with-my-best-friend-quiz",
   "title": "Am I in Love With My Best Friend? Free 20-Question Quiz",
