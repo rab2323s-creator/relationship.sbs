@@ -11,6 +11,17 @@ permissions:
   contents: write
 
 jobs:
+  gaslighting-focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node --test scripts/test_gaslighting.mjs
+      - run: node scripts/test_gaslighting_browser.mjs
+
   best-friend-feelings-focused:
     runs-on: ubuntu-latest
     timeout-minutes: 8
