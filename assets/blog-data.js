@@ -3,20 +3,20 @@
 
 window.BLOG_POSTS = [
 {
-  "slug": "platonic-date-meaning",
-  "title": "What Is a Platonic Date? Meaning, 15 Ideas & Boundaries",
-  "excerpt": "What is a platonic date? Learn the meaning of platonic dating, how it differs from a romantic date, 15 friend-date ideas, invitation texts and clear boundaries.",
-  "date": "2026-11-28",
-  "readingMinutes": 12,
-  "tags": [
+  slug: "platonic-date-meaning",
+  title: "What Is a Platonic Date? Meaning, 15 Ideas & Boundaries",
+  excerpt: "What is a platonic date? Learn the meaning of platonic dating, how it differs from a romantic date, 15 friend-date ideas, invitation texts and clear boundaries.",
+  date: "2026-11-28",
+  readingMinutes: 12,
+  tags: [
     "Platonic Date",
     "Platonic Date Meaning",
     "Platonic Dating",
     "Friend Date Ideas"
   ],
-  "category": "Friendship & Boundaries",
-  "cover": "/assets/images/blog/platonic-date-meaning/two-tickets-no-expectations.svg",
-  "featured": false
+  category: "Friendship & Boundaries",
+  cover: "/assets/images/blog/platonic-date-meaning/two-tickets-no-expectations.svg",
+  featured: false
 },
 
 {
