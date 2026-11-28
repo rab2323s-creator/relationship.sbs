@@ -11,6 +11,17 @@ permissions:
   contents: write
 
 jobs:
+  character-ai-focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Verify Character AI article, schema and private reflection tool at four viewports
+        run: node scripts/test_character_ai_browser.mjs
+
   date-confirmation-focused:
     runs-on: ubuntu-latest
     timeout-minutes: 6
