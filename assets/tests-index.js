@@ -1,6 +1,16 @@
 /* tests-index.js — lightweight home index */
 window.TEST_INDEX = [
 {
+  "id": "ai_cheating_quiz",
+  "slug": "ai-cheating-quiz",
+  "title": "AI Cheating Quiz: Has AI Crossed Your Relationship Boundaries?",
+  "blurb": "16 private questions, four independent indicators and five reflection profiles about AI use and shared relationship boundaries.",
+  "time": "4–6 min",
+  "guide": "/blog/ai-cheating-in-relationships/",
+  "intent": "quiz"
+},
+
+{
   "id": "gaslighting_test",
   "slug": "gaslighting-test",
   "title": "Gaslighting Test: Am I Being Gaslighted? Free 18-Question Quiz",
