@@ -1,0 +1,19 @@
+/* Static topic directories share the discovery-page design tokens. */
+.hub-section { margin:28px 0; }
+.hub-topic-nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:14px 0; }
+.hub-topic-nav a { display:flex; flex-direction:column; justify-content:space-between; gap:8px; padding:16px; border:1px solid var(--line); border-radius:14px; color:var(--text); background:var(--card,#fffefa); font-weight:700; text-decoration:none; overflow-wrap:anywhere; }
+.hub-topic-nav a span { color:var(--muted); font-size:.8rem; font-weight:500; }
+.hub-topic-nav a:hover,.hub-topic-nav a[aria-current="page"] { border-color:var(--accent); }
+.hub-topic-nav a:focus-visible,.hub-post-link:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.hub-page .hero { display:block; }
+.hub-page .hero h1 { max-width:24ch; }
+.hub-page .hero p { max-width:75ch; }
+.hub-page .hub-breadcrumb { color:var(--muted); margin:8px 0; font-size:.9rem; }
+.hub-page .hub-article-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.hub-article-card { min-width:0; overflow-wrap:anywhere; }
+.hub-article-card .postImg { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:12px; }
+.hub-post-link { color:inherit; text-decoration:none; display:block; }
+.hub-post-link h3 { margin:8px 0; }
+.hub-article-card .post-meta,.hub-editorial-note { font-size:.85rem; color:var(--muted); }
+@media(max-width:920px){.hub-topic-nav,.hub-page .hub-article-grid {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:560px){.hub-topic-nav,.hub-page .hub-article-grid {grid-template-columns:1fr;}}

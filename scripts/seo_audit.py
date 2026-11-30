@@ -170,7 +170,15 @@ def main() -> int:
         (ROOT / "assets/tests-index.js").read_text(encoding="utf-8"),
         re.M,
     )
-    blog_routes = {p.parent.name for p in (ROOT / "blog").glob("*/index.html")}
+    hub_config = json.loads((ROOT / "seo/blog-hubs.json").read_text(encoding="utf-8"))
+    hub_slugs = {hub["slug"] for hub in hub_config["hubs"]}
+    all_blog_routes = {p.parent.name for p in (ROOT / "blog").glob("*/index.html")}
+    for slug in sorted(hub_slugs - all_blog_routes):
+        errors.append(f"blog hub: missing existing page {slug}")
+    for slug in sorted(hub_slugs):
+        if f"/blog/{slug}/" not in sitemap_urls:
+            errors.append(f"blog hub: missing sitemap entry {slug}")
+    blog_routes = all_blog_routes - hub_slugs
     test_routes = {p.parent.name for p in (ROOT / "tests").glob("*/index.html")}
     for label, registered, actual in (
         ("blog", blog_registry, blog_routes),
