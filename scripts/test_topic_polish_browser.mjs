@@ -97,7 +97,7 @@ try{
      if(br.width>box.width+2||card.scrollWidth>card.clientWidth+3)issues.push('card overflow');
      if(im.getBoundingClientRect().width>box.width+2)issues.push('image overflow');
    }
-   return {count:cards.length,width:innerWidth,issues,grid:document.querySelector('.hub-article-grid')?getComputedStyle(document.querySelector('.hub-article-grid')).gridTemplateColumns.split(' ').length:0,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
+   return {count:cards.length,width:innerWidth,issues,grid:document.querySelector('.hub-article-grid')?getComputedStyle(document.querySelector('.hub-article-grid')).gridTemplateColumns.split(' ').length:0,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,clientWidth:document.documentElement.clientWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>document.documentElement.clientWidth+3&&!e.closest('#tagsRow')}).slice(0,15).map(e=>[e.tagName,e.className?.baseVal||e.className,Math.round(e.getBoundingClientRect().right)])};
  }
  function interact(){
    const issues=[],q=document.getElementById('qInput'),cat=document.getElementById('categorySelect'),sort=document.getElementById('sortSelect');
@@ -121,7 +121,7 @@ try{
    for(const h of config){
      await visit('/blog/'+h.slug+'/',width,mobile);
      const r=await evaluate('('+layout.toString()+')()');
-     assert.equal(r.count,h.articles.length,h.slug);assert.deepEqual(r.issues,[],h.slug+' '+width);assert.equal(r.grid,width<=560?1:width<=920?2:3,h.slug+' columns');assert.ok(r.overflow<=3,h.slug+' overflow '+JSON.stringify(r));assert.deepEqual(errors,[]);
+     assert.equal(r.width,width,h.slug+' viewport '+JSON.stringify(r));assert.equal(r.count,h.articles.length,h.slug);assert.deepEqual(r.issues,[],h.slug+' '+width);assert.equal(r.grid,width<=560?1:width<=920?2:3,h.slug+' columns');assert.ok(r.overflow<=3,h.slug+' overflow '+JSON.stringify(r));assert.deepEqual(errors,[]);
    }
    await visit('/blog/',width,mobile,'?static=1');
    const r=await evaluate('('+layout.toString()+')()');assert.equal(r.count,12);assert.deepEqual(r.issues,[]);assert.ok(r.overflow<=3,'static blog overflow '+JSON.stringify(r));
