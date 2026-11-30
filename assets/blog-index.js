@@ -207,14 +207,14 @@
 
     pageItems.forEach((p) => {
       const card = document.createElement("article");
-      card.className = "tile";
+      card.className = "tile hub-article-card";
 
       const coverSrc = (window.BLOG_HUB_COVERS || {})[p.slug] || p.cover || "/assets/og/relationship-tests-tools-guides.webp";
       const href = `/blog/${p.slug}/`;
 
       card.innerHTML = `
         <a href="${href}" style="text-decoration:none; color:inherit;">
-          <img class="postImg" src="${coverSrc}" alt="${escapeHtml(p.title)}" loading="lazy" />
+          <img class="postImg" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(p.title)}" width="640" height="360" loading="lazy" decoding="async" />
         </a>
 
         <div class="post-body"><div class="post-meta">
@@ -319,6 +319,8 @@
     els.statsLine = $("statsLine");
 
     const allPosts = Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS : [];
+    // Keep the static HTML cards intact if either registry fails to load.
+    if (!allPosts.length || !Array.isArray(window.BLOG_HUBS) || !window.BLOG_HUBS.length) return;
     renderCategories(allPosts);
 
     els.qInput.addEventListener("input", () => {
@@ -327,8 +329,6 @@
     });
 
     els.categorySelect.addEventListener("change", () => {
-      const chosen = (window.BLOG_HUBS || []).find(h => h.slug === els.categorySelect.value);
-      if (chosen) { location.assign("/blog/" + chosen.slug + "/"); return; }
       setParams({ category: els.categorySelect.value, page: 1 });
       hydrateFromUrl();
     });

@@ -1,0 +1,68 @@
+name: Materialize and verify topic polish
+on:
+  push:
+    branches:
+      - seo/topic-polish
+    paths:
+      - 'scripts/**'
+      - 'assets/blog-index.js'
+      - 'assets/blog-hubs.css'
+      - '.github/workflows/materialize-topic-polish.yml'
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Generate static pages and verify invariants
+        run: |
+          node scripts/generate_blog_hubs.mjs --write
+          python scripts/generate_topic_links.py --write
+          node scripts/generate_blog_hubs.mjs --check
+          python scripts/generate_topic_links.py --check
+          python scripts/noindex_result_pages.py --check
+          python scripts/seo_audit.py
+          git diff --exit-code -- ':(glob)tests/**/results/**' robots.txt assets/tests/
+      - name: Commit only approved generated pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blog/ tests/
+          if ! git diff --cached --quiet; then git commit -m "Materialize corrected card structure and footer placement"; fi
+          python scripts/generate_sitemap.py --write
+          python scripts/generate_sitemap.py --check
+          python scripts/test_topic_polish.py
+          python scripts/seo_audit.py
+      - name: Verify dates against the pre-navigation sitemap
+        run: |
+          python - <<'PY'
+          import subprocess,xml.etree.ElementTree as ET
+          ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          def dates(s):
+              return {x.findtext('s:loc',namespaces=ns):x.findtext('s:lastmod',namespaces=ns) for x in ET.fromstring(s).findall('s:url',ns)}
+          old=dates(subprocess.check_output(['git','show','563b32e252be1a4994ef848b9a13cfca74d5b880:sitemap.xml']))
+          now=dates(open('sitemap.xml').read())
+          assert old.keys()==now.keys(), 'URL set changed'
+          diffs=[(u,old[u],now[u]) for u in old if old[u]!=now[u]]
+          print('Pre-navigation date mismatches:',len(diffs))
+          for d in diffs: print(*d)
+          assert not diffs, 'Navigation-only changes must not alter editorial dates'
+          PY
+      - name: Test real browser behavior
+        run: node scripts/test_topic_polish_browser.mjs
+      - name: Push only after successful checks
+        run: |
+          git add sitemap.xml
+          if ! git diff --cached --quiet; then git commit -m "Restore substantive sitemap dates"; fi
+          python scripts/generate_sitemap.py --check
+          git push origin HEAD:seo/topic-polish
