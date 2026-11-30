@@ -15,7 +15,13 @@ test("wedding vow article targets intent with matching page layout",()=>{
  assert.match(page,/name="robots" content="index,follow/);
  assert.match(page,/rel="canonical" href="https:\/\/relationship\.sbs\/blog\/how-to-write-wedding-vows\/"/);
  assert.equal((page.match(/<h1>/g)||[]).length,1);
- assert.equal((page.match(/<h2>/g)||[]).length,19);
+ const editorial=page.replace(/<!-- TOPIC_LINKS_START -->[\s\S]*?<!-- TOPIC_LINKS_END -->/g,"");
+ assert.equal((editorial.match(/<h2>/g)||[]).length,19);
+ const related=page.match(/<!-- TOPIC_LINKS_START -->[\s\S]*?<!-- TOPIC_LINKS_END -->/g)||[];
+ assert.equal(related.length,1);
+ assert.equal((related[0].match(/<h2>/g)||[]).length,1);
+ assert.match(related[0],/<h2>Related guides and self-reflection<\/h2>/);
+ assert.match(page,/<nav[^>]*data-topic-breadcrumb[^>]*>[\s\S]*?href="\/blog\/marriage-and-family\/"[\s\S]*?<\/nav>/);
  assert.equal((page.match(/class="wv-answer"/g)||[]).length,19);
  for(const term of ["how to write wedding vows","wedding vow template","short wedding vows","personal wedding vows examples","non-religious wedding vows","wedding vows for a second marriage"])assert.ok(page.toLowerCase().includes(term));
  assert.match(page,/Promise-to-Practice Method/);
@@ -46,6 +52,8 @@ test("structured data has accurate article, breadcrumbs and free in-page softwar
  for(const t of ["Organization","WebSite","ImageObject","WebPage","BlogPosting","BreadcrumbList","WebApplication"])assert.ok(get(t),t+" missing");
  assert.equal(get("BlogPosting").headline,"How to Write Wedding Vows: Short Templates, Examples & a Personal Worksheet");
  assert.equal(get("BlogPosting").datePublished,"2026-11-20");
+ assert.deepEqual(get("BreadcrumbList").itemListElement.map(x=>x.item),["https://relationship.sbs/","https://relationship.sbs/blog/","https://relationship.sbs/blog/marriage-and-family/","https://relationship.sbs/blog/how-to-write-wedding-vows/"]);
+ assert.deepEqual(get("BreadcrumbList").itemListElement.map(x=>x.position),[1,2,3,4]);
  assert.equal(get("BlogPosting").mainEntityOfPage["@id"],"https://relationship.sbs/blog/how-to-write-wedding-vows/#webpage");
  assert.equal(get("WebPage").hasPart["@id"],get("WebApplication")["@id"]);
  assert.equal(get("WebApplication").offers.price,"0");

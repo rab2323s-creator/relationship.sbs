@@ -497,7 +497,10 @@ test("cool boy names editorial page has verified name ideas, exact meanings, SEO
  assert(page&&blogPost&&breadcrumb&&faqs);
  assert.equal(blogPost.headline,"Cool Baby Boy Names: Modern, Short & Unique Ideas");
  assert.equal(blogPost.datePublished,"2026-11-17");
- assert.deepEqual(breadcrumb.itemListElement.map(x=>x.name),["Home","Blog","Cool Baby Boy Names"]);
+ assert.deepEqual(breadcrumb.itemListElement.map(x=>x.name),["Home","Blog","Marriage, Family & Life","Cool Baby Boy Names"]);
+ assert.deepEqual(breadcrumb.itemListElement.map(x=>x.item),["https://relationship.sbs/","https://relationship.sbs/blog/","https://relationship.sbs/blog/marriage-and-family/",uri]);
+ assert.deepEqual(breadcrumb.itemListElement.map(x=>x.position),[1,2,3,4]);
+ assert.match(article,/<nav[^>]*data-topic-breadcrumb[^>]*>[\s\S]*?href="\/blog\/marriage-and-family\/"[\s\S]*?<\/nav>/);
  assert.equal(faqs.mainEntity.length,12);
  for(const q of faqs.mainEntity)assert(article.includes("<summary>"+q.name+"</summary>"),"FAQ missing in HTML: "+q.name);
  for(const id of ["quick-answer","styles","modern","short","distinctive","classic","strong","nature","vintage","international","meaning","letters","pairings","checklist","together","faq","related"]){
