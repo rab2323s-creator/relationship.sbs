@@ -187,6 +187,19 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Use Node for static blog generation
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Generate static blog hubs on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: node scripts/generate_blog_hubs.mjs --write
+
+      - name: Verify static blog hubs on pull requests and manual runs
+        if: github.event_name != 'push'
+        run: node scripts/generate_blog_hubs.mjs --check
+
       - name: Noindex all result pages on main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: python scripts/noindex_result_pages.py --write
@@ -318,7 +331,7 @@ jobs:
       - name: Run static SEO audit
         run: python scripts/seo_audit.py
 
-      - name: Commit result-page and sitemap changes
+      - name: Commit generated blog, result-page and sitemap changes
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: bash
         run: |
@@ -329,14 +342,16 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
+            node scripts/generate_blog_hubs.mjs --write
             python scripts/noindex_result_pages.py --write
             python scripts/generate_sitemap.py --write
-            if git diff --quiet -- sitemap.xml tests/ seo/indexable-result-paths.txt; then
+            python scripts/seo_audit.py
+            git add sitemap.xml tests/ seo/indexable-result-paths.txt blog/ assets/blog-hubs.js
+            if git diff --cached --quiet; then
               echo "SEO-generated files already synchronized."
               exit 0
             fi
-            git add sitemap.xml tests/ seo/indexable-result-paths.txt
-            git commit -m "SEO: apply noindex to quiz results and regenerate sitemap"
+            git commit -m "SEO: synchronize static blog hubs, noindex policy and sitemap"
             if git push origin HEAD:main; then
               exit 0
             fi

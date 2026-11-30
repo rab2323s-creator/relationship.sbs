@@ -14,3 +14,7 @@ The old `seo/indexable-result-paths.txt` allowlist has been retired.
 - `python scripts/noindex_result_pages.py --check` — fail if any result page could be indexed.
 - `python scripts/generate_sitemap.py --write` — include only indexable non-result routes.
 - `python scripts/seo_audit.py` — check titles, canonicals, JSON-LD, links, noindex, and sitemap.
+
+## Static blog topic hubs
+
+Edit `seo/blog-hubs.json` to assign every new article to exactly one curated hub. Existing URLs and result-page policy are unchanged. Run `node scripts/generate_blog_hubs.mjs --write`, then `python scripts/generate_sitemap.py --write`, `node scripts/generate_blog_hubs.mjs --check` and `python scripts/seo_audit.py`. The generator updates static cards and navigation, not editorial copy or keyword strategy. Search and sort remain client-side. Topic links open full static directories. Legacy category URLs remain supported. No new pagination or tag URLs are published. Missing old cover images use an existing fallback. Directory lastmod is omitted to avoid stale Git dates. CI regenerates on main and checks committed output in PRs. No external API or paid dependency.

@@ -57,7 +57,10 @@
     const tag = normalize(state.tag);
     const cat = normalize(state.category);
 
-    if (cat && normalize(post.category) !== cat) return false;
+    if (cat) {
+      const hub = (window.BLOG_HUBS || []).find(h => normalize(h.slug) === cat);
+      if (hub ? !hub.articles.includes(post.slug) : normalize(post.category) !== cat) return false;
+    }
     if (tag && !(post.tags || []).some((t) => normalize(t) === tag)) return false;
 
     if (!q) return true;
@@ -117,7 +120,7 @@
 
       const img = document.createElement("img");
       img.className = "postImg";
-      img.src = p.cover || "/assets/img/blog/default.webp";
+      img.src = (window.BLOG_HUB_COVERS || {})[p.slug] || p.cover || "/assets/og/relationship-tests-tools-guides.webp";
       img.alt = p.title || "Blog post cover";
       img.loading = "lazy";
       img.style.margin = "0";
@@ -165,16 +168,22 @@
   }
 
   function renderCategories(allPosts) {
-    const cats = unique(allPosts.map((p) => p.category));
     const select = els.categorySelect;
-
-    select.innerHTML = `<option value="">All categories</option>`;
-    cats.forEach((c) => {
+    const hubs = window.BLOG_HUBS || [];
+    select.innerHTML = '<option value="">All topics</option>';
+    hubs.forEach(h => {
       const opt = document.createElement("option");
-      opt.value = c;
-      opt.textContent = c;
+      opt.value = h.slug;
+      opt.textContent = h.name;
       select.appendChild(opt);
     });
+    const legacy = getParams().category;
+    if (legacy && !hubs.some(h => h.slug === legacy) && allPosts.some(p => normalize(p.category) === normalize(legacy))) {
+      const opt = document.createElement("option");
+      opt.value = legacy;
+      opt.textContent = legacy;
+      select.appendChild(opt);
+    }
   }
 
   function renderPosts(posts, state) {
@@ -200,7 +209,7 @@
       const card = document.createElement("article");
       card.className = "tile";
 
-      const coverSrc = p.cover || "/assets/img/blog/default.webp";
+      const coverSrc = (window.BLOG_HUB_COVERS || {})[p.slug] || p.cover || "/assets/og/relationship-tests-tools-guides.webp";
       const href = `/blog/${p.slug}/`;
 
       card.innerHTML = `
@@ -318,6 +327,8 @@
     });
 
     els.categorySelect.addEventListener("change", () => {
+      const chosen = (window.BLOG_HUBS || []).find(h => h.slug === els.categorySelect.value);
+      if (chosen) { location.assign("/blog/" + chosen.slug + "/"); return; }
       setParams({ category: els.categorySelect.value, page: 1 });
       hydrateFromUrl();
     });

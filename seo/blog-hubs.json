@@ -1,0 +1,388 @@
+{
+  "version": 1,
+  "hubs": [
+    {
+      "slug": "dating-advice",
+      "name": "Dating & Attraction",
+      "title": "Dating Advice: Date Ideas, Texting & Attraction",
+      "description": "Practical dating advice, first and second date ideas, texting examples, signs of attraction, mixed signals and dating apps.",
+      "intro": "Dating can be exciting and uncertain at the same time. Start with practical ways to meet people, plan a date and communicate interest. When a connection feels unclear, look for consistent effort and follow-through rather than trying to decode a single text or social media interaction.",
+      "guide": "Planning a date? Explore date ideas and conversation starters. If someone sends mixed signals, compare the guides on ghosting, breadcrumbing and situationships before deciding how to respond. Choose an approach that respects both people's consent and boundaries.",
+      "tests": [
+        [
+          "does-he-like-me",
+          "Does He Like Me?"
+        ],
+        [
+          "do-i-have-a-crush",
+          "Do I Have a Crush?"
+        ],
+        [
+          "flirting-style-quiz",
+          "Flirting Style Quiz"
+        ],
+        [
+          "dating-app-burnout-quiz",
+          "Dating App Burnout Quiz"
+        ]
+      ],
+      "articles": [
+        "we-made-plans-and-he-never-texted",
+        "what-to-text-after-a-first-date",
+        "friendfluence-dating",
+        "floodlighting-in-dating",
+        "how-to-meet-people-without-dating-apps",
+        "what-to-talk-about-on-a-first-date",
+        "dating-a-coworker",
+        "how-to-kiss-for-the-first-time",
+        "second-date-ideas",
+        "how-to-flirt-in-person",
+        "questions-to-ask-your-crush-over-text",
+        "cheap-first-date-ideas",
+        "talking-stage-meaning",
+        "benching-in-dating",
+        "slow-fade-dating",
+        "signs-you-are-a-rebound",
+        "ghosted-after-first-date",
+        "he-texts-every-day-but-never-makes-plans",
+        "sex-on-first-date",
+        "dating-app-addiction",
+        "the-ick-dating",
+        "cuffing-season",
+        "signs-he-is-losing-interest",
+        "how-to-know-if-someone-likes-you",
+        "left-on-read-meaning",
+        "dry-texting-meaning",
+        "orbiting-in-dating",
+        "breadcrumbing-in-dating",
+        "red-flags-dating-apps",
+        "situationship-signs",
+        "what-does-k-mean",
+        "soft-launch-relationship"
+      ]
+    },
+    {
+      "slug": "love-and-friendship",
+      "name": "Love, Romance & Friendship",
+      "title": "Love and Friendship: Romantic Ideas & Meaningful Connection",
+      "description": "Explore love and friendship, romantic gifts, date nights, love languages, platonic relationships, attraction and ways to express care.",
+      "intro": "Love is more than romantic intensity. It can show up in friendship, thoughtful gestures, everyday care and the freedom to be yourself. These guides help you explore what connection means to you, whether you are planning a romantic surprise or navigating feelings that blur the line between friendship and romance.",
+      "guide": "Browse ideas for birthdays, anniversaries and date nights, or start with platonic love and love languages if you want to understand your connections. Attraction and identity are personal; a label or quiz cannot decide what you feel or whom you should love.",
+      "tests": [
+        [
+          "love-language",
+          "Love Language Test"
+        ],
+        [
+          "best-friend-quiz",
+          "Best Friend Quiz"
+        ],
+        [
+          "one-sided-friendship-quiz",
+          "One-Sided Friendship Quiz"
+        ],
+        [
+          "am-i-in-love-with-my-best-friend-quiz",
+          "Am I in Love With My Best Friend?"
+        ]
+      ],
+      "articles": [
+        "platonic-date-meaning",
+        "birthday-wishes-for-boyfriend",
+        "promise-ring-meaning",
+        "new-years-eve-date-ideas",
+        "christmas-gifts-for-boyfriend",
+        "anniversary-gifts-by-year",
+        "meaningful-romantic-gifts",
+        "when-to-say-i-love-you",
+        "platonic-relationship-meaning",
+        "date-night-ideas-for-couples",
+        "how-to-make-friends-as-an-adult",
+        "how-to-end-a-friendship",
+        "how-to-know-if-someone-really-loves-you",
+        "is-love-at-first-sight-real",
+        "in-love-with-same-sex-best-friend",
+        "aromantic-vs-asexual",
+        "love-language-explained",
+        "love-language-self-assessment"
+      ]
+    },
+    {
+      "slug": "relationship-psychology",
+      "name": "Attachment & Relationship Psychology",
+      "title": "Relationship Psychology: Attachment Styles & Emotional Patterns",
+      "description": "Understand attachment styles, relationship anxiety, emotional availability, jealousy, limerence and recurring patterns in love with practical guides.",
+      "intro": "Why do some relationships feel secure while others leave you checking messages or fearing distance? Relationship psychology offers ways to understand attachment styles, emotional availability and repeating patterns without reducing a person to a label. These guides distinguish observations from assumptions and encourage reflection rather than diagnosis.",
+      "guide": "Start with attachment styles if you are exploring anxious or avoidant patterns. Explore emotional permanence, fear of intimacy and relationship anxiety when uncertainty feels overwhelming. Our psychology case studies also examine idealization, belonging and influence; they are not evidence that a particular relationship fits a clinical category.",
+      "tests": [
+        [
+          "attachment-style",
+          "Attachment Style Test"
+        ],
+        [
+          "anxiety-or-intuition-quiz",
+          "Anxiety or Intuition Quiz"
+        ],
+        [
+          "emotional-availability",
+          "Emotional Availability Test"
+        ],
+        [
+          "retroactive-jealousy-quiz",
+          "Retroactive Jealousy Quiz"
+        ]
+      ],
+      "articles": [
+        "twin-flame-meaning",
+        "self-sabotaging-relationships",
+        "fearful-avoidant-attachment",
+        "people-pleasing-in-relationships",
+        "falling-in-love-with-potential",
+        "why-love-calculators-feel-so-accurate",
+        "push-pull-relationship-pattern",
+        "dismissive-avoidant-attachment",
+        "why-do-avoidants-pull-away",
+        "emotional-permanence-in-relationships",
+        "emotional-detachment-in-relationships",
+        "fear-of-intimacy",
+        "relationship-anxiety-or-gut-feeling",
+        "what-is-attachment-style",
+        "anxious-attachment-signs",
+        "avoidant-attachment-texting",
+        "stop-overthinking-texts",
+        "retroactive-jealousy",
+        "secure-attachment-habits",
+        "emotional-unavailability",
+        "limerence-explained",
+        "love-has-won-cult-of-mother-god"
+      ]
+    },
+    {
+      "slug": "relationship-communication",
+      "name": "Communication & Intimacy",
+      "title": "Relationship Communication: Conflict, Emotional Needs & Intimacy",
+      "description": "Learn how to communicate in a relationship, handle conflict, share mental load, express emotional needs and rebuild everyday intimacy.",
+      "intro": "Healthy communication is not about talking constantly or agreeing on everything. It is about being able to express needs, listen without dismissal and make changes that both partners can observe. Explore realistic conversations for the moments when conflict, emotional distance or everyday responsibilities make closeness difficult.",
+      "guide": "Begin with communication needs and fair fighting rules. If a conversation repeatedly stalls, explore stonewalling, apologies and emotional invalidation. For couples feeling disconnected, the weekly check-in, mental-load audit and intimacy guides offer concrete next steps. Communication alone cannot make coercion or abuse safe.",
+      "tests": [
+        [
+          "communication-style-quiz",
+          "Communication Style Quiz"
+        ],
+        [
+          "conflict-style",
+          "Conflict Style Test"
+        ],
+        [
+          "emotional-intimacy",
+          "Emotional Intimacy Test"
+        ],
+        [
+          "mental-load",
+          "Mental Load Test"
+        ]
+      ],
+      "articles": [
+        "emotional-invalidation-in-relationships",
+        "how-to-apologize-to-your-partner",
+        "resentment-in-relationships",
+        "partner-always-on-phone-phubbing",
+        "weekly-relationship-check-in",
+        "how-to-talk-about-money-with-your-partner",
+        "feeling-lonely-in-a-relationship",
+        "mental-load-in-relationships",
+        "stonewalling-in-a-relationship",
+        "intimacy-changes-long-term-relationships",
+        "emotionally-exhausted-in-a-relationship",
+        "fair-fighting-rules",
+        "communication-needs",
+        "emotional-safety-in-relationships"
+      ]
+    },
+    {
+      "slug": "trust-and-boundaries",
+      "name": "Trust, Boundaries & Toxic Relationships",
+      "title": "Trust and Boundaries in Relationships: Cheating & Red Flags",
+      "description": "Recognize relationship red flags, emotional cheating, gaslighting and manipulation, set healthy boundaries and understand what rebuilding trust requires.",
+      "intro": "Trust grows through honesty, consent and consistent behavior, not through surveillance or constant reassurance. This collection helps you recognize the difference between everyday disagreement, broken agreements and harmful patterns such as gaslighting, coercive control or repeated deception.",
+      "guide": "Explore the boundary scripts and the difference between boundaries and control before making an agreement. If betrayal or emotional cheating has occurred, read the repair guides alongside the warning-sign articles. Where there is fear, intimidation or abuse, prioritize safety and independent support rather than treating the problem as a communication exercise.",
+      "tests": [
+        [
+          "boundaries-test",
+          "Boundaries Test"
+        ],
+        [
+          "trust-issues-test",
+          "Trust Issues Test"
+        ],
+        [
+          "emotional-manipulation",
+          "Emotional Manipulation Test"
+        ],
+        [
+          "toxic-relationship",
+          "Toxic Relationship Test"
+        ]
+      ],
+      "articles": [
+        "financial-infidelity",
+        "should-couples-share-location",
+        "can-a-relationship-survive-cheating",
+        "help-im-in-a-secret-relationship",
+        "why-do-people-cheat",
+        "micro-cheating",
+        "why-dont-i-trust-my-partner",
+        "future-faking",
+        "emotional-cheating",
+        "love-bombing",
+        "relationship-trauma",
+        "trauma-bonding",
+        "toxic-relationship-signs",
+        "red-flags-vs-boundaries",
+        "gaslighting-in-relationships",
+        "healthy-boundaries-script",
+        "trust-building-actions",
+        "boundaries-vs-control",
+        "weaponized-incompetence-in-relationships"
+      ]
+    },
+    {
+      "slug": "marriage-and-family",
+      "name": "Marriage, Family & Life",
+      "title": "Marriage and Family Relationships: Commitment & Life Changes",
+      "description": "Explore marriage and family relationships, moving in, parenting decisions, different beliefs, long-distance love and supporting a partner through life changes.",
+      "intro": "Long-term relationships involve more than choosing a partner. They bring decisions about home, money, family, health and the future. These guides help couples discuss expectations before a major change and find practical ways to share responsibilities when circumstances become difficult.",
+      "guide": "If you are planning a future together, start with the moving-in checklist, marriage conversations and family boundaries. For parenting, pregnancy loss, chronic illness or neurodivergence, explore the guides that fit your circumstances without assuming every couple needs the same arrangement. The baby-name guides are here for readers planning a family.",
+      "tests": [
+        [
+          "are-we-ready-for-marriage",
+          "Marriage Readiness Quiz"
+        ],
+        [
+          "ready-to-move-in-together",
+          "Ready to Move In Together?"
+        ],
+        [
+          "do-i-want-kids-quiz",
+          "Do I Want Kids Quiz"
+        ],
+        [
+          "financial-compatibility",
+          "Financial Compatibility Test"
+        ]
+      ],
+      "articles": [
+        "how-to-write-wedding-vows",
+        "meeting-your-partners-parents",
+        "cool-baby-boy-names",
+        "beautiful-baby-girl-names",
+        "dating-someone-with-different-political-views",
+        "should-you-get-a-prenup",
+        "living-apart-together",
+        "what-is-an-open-relationship",
+        "age-gap-relationships",
+        "perimenopause-and-relationships",
+        "dating-an-autistic-partner",
+        "adhd-and-relationships",
+        "relationship-problems-after-having-a-baby",
+        "partner-lost-job-relationship",
+        "dating-someone-in-recovery",
+        "chronic-illness-and-relationships",
+        "interfaith-relationships-before-marriage",
+        "dating-someone-with-kids",
+        "my-partner-is-a-hoarder",
+        "relationship-problems-after-miscarriage",
+        "partner-doesnt-want-kids-but-i-do",
+        "long-distance-relationship-no-end-date",
+        "moving-in-together-checklist",
+        "set-boundaries-with-parents",
+        "sleep-divorce",
+        "emotionally-unavailable-husband"
+      ]
+    },
+    {
+      "slug": "breakup-recovery",
+      "name": "Breakups & Healing",
+      "title": "Breakup Recovery: Moving On, No Contact & Starting Again",
+      "description": "Find breakup recovery guides on no contact, missing an ex, ending a relationship, rebuilding daily life and dating again after loss or divorce.",
+      "intro": "Ending a relationship can change your routines, your sense of identity and the future you imagined. Recovery is not a fixed timeline, and missing someone does not automatically mean that returning is the right choice. These guides focus on practical decisions, emotional recovery and rebuilding a life that feels like your own.",
+      "guide": "If a breakup is recent, start with the recovery map and no-contact guide. For shared housing or uncertain separation, use the planning articles to think through practical arrangements. Dating after divorce and widowhood have different challenges; choose guidance that matches your situation, without pressure to move on before you are ready.",
+      "tests": [
+        [
+          "am-i-over-my-ex-quiz",
+          "Am I Over My Ex?"
+        ],
+        [
+          "should-we-break-up",
+          "Should We Break Up?"
+        ],
+        [
+          "dating-after-widowhood-quiz",
+          "Dating After Widowhood Quiz"
+        ],
+        [
+          "am-i-ready-for-a-relationship",
+          "Am I Ready for a Relationship?"
+        ]
+      ],
+      "articles": [
+        "how-to-break-up-with-someone-you-live-with",
+        "taking-a-break-in-a-relationship",
+        "dating-after-divorce",
+        "dreaming-about-your-ex",
+        "dating-after-losing-a-spouse",
+        "why-do-exes-come-back-after-a-breakup",
+        "silent-divorce",
+        "how-to-get-over-a-breakup",
+        "why-you-miss-someone-who-was-bad-for-you",
+        "why-does-my-ex-watch-my-stories-but-never-text-me",
+        "no-contact-after-breakup"
+      ]
+    },
+    {
+      "slug": "ai-and-relationships",
+      "name": "AI & Relationships",
+      "title": "AI and Relationships: ChatGPT Advice, AI Companions & Cheating",
+      "description": "Explore AI in relationships, ChatGPT relationship advice, AI girlfriend boundaries, chatbot cheating, dating bots, scams and private messages.",
+      "intro": "AI can help people find words for difficult conversations, but it can also introduce questions about privacy, authenticity and emotional intimacy. These guides explore how ChatGPT, AI companions and dating technology intersect with real relationships, including when a chatbot interaction may cross a couple's agreed boundaries.",
+      "guide": "Start with AI cheating and companion boundaries if you are unsure what counts as betrayal. Explore privacy before uploading a partner's messages, and read the dating-bot and romance-scam guides before sharing money or personal information. A chatbot's answer or refusal is not proof of what another person has done.",
+      "tests": [
+        [
+          "ai-cheating-quiz",
+          "AI Cheating Quiz"
+        ],
+        [
+          "am-i-being-catfished-quiz",
+          "Am I Being Catfished?"
+        ],
+        [
+          "emotional-cheating-quiz",
+          "Emotional Cheating Quiz"
+        ],
+        [
+          "boundaries-test",
+          "Boundaries Test"
+        ]
+      ],
+      "articles": [
+        "why-chatgpt-refuses-cheating-messages",
+        "is-character-ai-cheating",
+        "ai-romance-scams",
+        "chatgpt-dating-profile-prompts",
+        "ai-dating-profile-photos",
+        "ai-dating-bots",
+        "ai-girlfriend-chat-privacy",
+        "my-ai-girlfriend-is-cheating-on-me",
+        "can-chatgpt-read-whatsapp-messages",
+        "partner-shares-private-messages-with-chatgpt",
+        "asking-chatgpt-instead-of-my-partner",
+        "partner-uses-chatgpt-to-text-me",
+        "chatgpt-third-voice-in-relationships",
+        "is-having-an-ai-girlfriend-cheating",
+        "emotionally-attached-to-ai",
+        "chatgpt-relationship-advice",
+        "ai-cheating-in-relationships"
+      ]
+    }
+  ]
+}

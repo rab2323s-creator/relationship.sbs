@@ -4,7 +4,8 @@
 Rules:
 - Indexable non-result index.html pages are discovered automatically.
 - All quiz result pages are always excluded from the sitemap.
-- <lastmod> comes from the latest Git commit touching the page file.
+- <lastmod> comes from the latest Git commit touching an editorial page.
+- Generated blog directories omit lastmod rather than publishing a stale date.
 - changefreq/priority are intentionally omitted because Google ignores them.
 """
 
@@ -104,14 +105,11 @@ def render() -> str:
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
     for route, path in discover():
-        lines.extend(
-            [
-                "  <url>",
-                f"    <loc>{html.escape(BASE_URL + route)}</loc>",
-                f"    <lastmod>{git_lastmod(path)}</lastmod>",
-                "  </url>",
-            ]
-        )
+        lines.extend(["  <url>", f"    <loc>{html.escape(BASE_URL + route)}</loc>"])
+        generated_blog = route == "/blog/" or 'data-blog-hub="' in path.read_text(encoding="utf-8")[:300]
+        if not generated_blog:
+            lines.append(f"    <lastmod>{git_lastmod(path)}</lastmod>")
+        lines.append("  </url>")
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
 
