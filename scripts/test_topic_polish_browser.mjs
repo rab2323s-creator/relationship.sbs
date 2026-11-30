@@ -1,0 +1,136 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';import os from 'node:os';import http from 'node:http';import path from 'node:path';import {spawn,spawnSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const exe=['google-chrome','google-chrome-stable','chromium','chromium-browser'].find(x=>spawnSync('which',[x]).status===0);assert.ok(exe,'Chrome or Chromium required');
+const server=http.createServer((req,res)=>{
+ const requested=new URL(req.url,'http://localhost');const u=requested.pathname;
+ const f=path.resolve(root,'.'+u,u.endsWith('/')?'index.html':'');
+ if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);return res.end('not found')}
+ res.setHeader('content-type',({'.html':'text/html','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png'}[path.extname(f)]||'application/octet-stream'));
+ const body=fs.readFileSync(f);
+ if(requested.searchParams.has('static')&&f.endsWith('.html'))return res.end(body.toString('utf8').replace(/<script\b[^>]*\bsrc=["'][^"']+["'][^>]*>[\s\S]*?<\/script>/gi,''));
+ res.end(body);
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+let profile,child,ws;const delay=ms=>new Promise(r=>setTimeout(r,ms));
+async function stopBrowser(){
+ if(ws){try{ws.close()}catch{}ws=undefined}
+ if(child&&child.exitCode===null&&child.signalCode===null){
+  child.kill('SIGTERM');
+  for(let i=0;i<20&&child.exitCode===null&&child.signalCode===null;i++)await delay(100);
+  if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL');
+ }
+ child=undefined;
+ if(profile){try{fs.rmSync(profile,{recursive:true,force:true})}catch{}profile=undefined}
+}
+async function startBrowser(){
+ const failures=[];
+ for(let attempt=1;attempt<=3;attempt++){
+  profile=fs.mkdtempSync(path.join(os.tmpdir(),'chatgpt-refusal-chrome-'));
+  let stderr='',spawnError;
+  child=spawn(exe,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--no-first-run','--no-default-browser-check','--disable-background-networking','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe']});
+  child.stderr.on('data',v=>{stderr=(stderr+v.toString()).slice(-5000)});
+  child.on('error',e=>{spawnError=e});
+  const portFile=path.join(profile,'DevToolsActivePort');
+  try{
+   const deadline=Date.now()+30000;
+   while(Date.now()<deadline){
+    if(spawnError)throw spawnError;
+    if(child.exitCode!==null||child.signalCode!==null)throw Error('Chrome exited: '+child.exitCode+'/'+child.signalCode);
+    if(fs.existsSync(portFile)){
+     try{
+      const port=fs.readFileSync(portFile,'utf8').split('\n')[0];
+      if(!/^\d+$/.test(port))throw Error('Incomplete port file');
+      const response=await fetch('http://127.0.0.1:'+port+'/json/list',{signal:AbortSignal.timeout(2000)});
+      if(!response.ok)throw Error('DevTools HTTP '+response.status);
+      const target=(await response.json()).find(t=>t.type==='page'&&t.webSocketDebuggerUrl);
+      if(target){
+       ws=new WebSocket(target.webSocketDebuggerUrl);
+       await new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(Error('WebSocket startup timeout')),5000);
+        ws.addEventListener('open',()=>{clearTimeout(timer);resolve()},{once:true});
+        ws.addEventListener('error',()=>{clearTimeout(timer);reject(Error('WebSocket startup error'))},{once:true});
+       });
+       console.log('Chrome DevTools connected on launch attempt',attempt);
+       return;
+      }
+     }catch(e){if(ws){try{ws.close()}catch{}ws=undefined}}
+    }
+    await delay(200);
+   }
+   throw Error('Chrome DevTools did not become ready within 30 seconds');
+  }catch(e){
+   const info='Launch '+attempt+': '+String(e)+'\n'+stderr;
+   failures.push(info);console.warn(info);
+   await stopBrowser();
+  }
+ }
+ throw Error('Chrome startup failed after 3 attempts:\n'+failures.join('\n'));
+}
+
+try{
+ await startBrowser();
+ let id=0;const pending=new Map();const errors=[];
+ ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result)}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text)});
+ function send(method,params={}){return new Promise((resolve,reject)=>{const key=++id;pending.set(key,{resolve,reject});ws.send(JSON.stringify({id:key,method,params}));setTimeout(()=>{if(pending.delete(key))reject(Error('Timeout '+method))},10000).unref()})}
+ async function evaluate(expression){const r=await send('Runtime.evaluate',{expression,returnByValue:true});assert.ok(!r.exceptionDetails,JSON.stringify(r.exceptionDetails));return r.result.value}
+ await send('Page.enable');await send('Runtime.enable');await send('Network.enable');
+ await send('Network.setBlockedURLs',{urls:['https://fonts.googleapis.com/*','https://fonts.gstatic.com/*','https://www.googletagmanager.com/*','https://www.google-analytics.com/*']});
+ const config=JSON.parse(fs.readFileSync(path.join(root,'seo/blog-hubs.json'),'utf8')).hubs;
+ const origin='http://127.0.0.1:'+server.address().port;
+ async function visit(route,width,mobile,query=''){
+   errors.length=0;
+   await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile});
+   const url=origin+route+query;
+   await send('Page.navigate',{url});
+   let ready=false;
+   for(let i=0;i<120;i++){try{if(await evaluate('document.readyState==="complete" && location.href==='+JSON.stringify(url))){ready=true;break}}catch{}await delay(100)}
+   assert.ok(ready,'Page loaded: '+url);
+ }
+ function layout(){
+   const cards=[...document.querySelectorAll('.postsGrid .hub-article-card')],issues=[];
+   for(const card of cards){
+     const b=card.querySelector('.post-body'),h=card.querySelector('h3'),im=card.querySelector('img');
+     if(!b||!b.contains(h)||!im){issues.push('missing body');continue}
+     const box=card.getBoundingClientRect(),hr=h.getBoundingClientRect(),br=b.getBoundingClientRect();
+     if(hr.left-box.left<12||box.right-hr.right<12||parseFloat(getComputedStyle(b).paddingLeft)<12)issues.push('card text padding');
+     if(br.width>box.width+2||card.scrollWidth>card.clientWidth+3)issues.push('card overflow');
+     if(im.getBoundingClientRect().width>box.width+2)issues.push('image overflow');
+   }
+   return {count:cards.length,width:innerWidth,issues,grid:document.querySelector('.hub-article-grid')?getComputedStyle(document.querySelector('.hub-article-grid')).gridTemplateColumns.split(' ').length:0,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
+ }
+ function interact(){
+   const issues=[],q=document.getElementById('qInput'),cat=document.getElementById('categorySelect'),sort=document.getElementById('sortSelect');
+   const change=(el,value,type='change')=>{el.value=value;el.dispatchEvent(new Event(type,{bubbles:true}))};
+   const params=()=>new URLSearchParams(location.search);
+   change(q,'dating','input');change(sort,'title');change(cat,'dating-advice');
+   const p=params();
+   if(location.pathname!='/blog/'||p.get('q')!=='dating'||p.get('sort')!=='title'||p.get('category')!=='dating-advice'||p.get('page')!=='1')issues.push('filter state');
+   const selected=window.BLOG_HUBS.find(h=>h.slug==='dating-advice');
+   const expected=window.BLOG_POSTS.filter(x=>selected.articles.includes(x.slug)&&[x.title,x.excerpt,x.category,...(x.tags||[])].join(' ').toLowerCase().includes('dating')).sort((a,b)=>a.title.localeCompare(b.title,'en',{sensitivity:'base'})).slice(0,12).map(x=>'/blog/'+x.slug+'/');
+   const actual=[...document.querySelectorAll('#postsGrid h3 a')].map(a=>a.getAttribute('href'));
+   if(!expected.length||JSON.stringify(actual)!==JSON.stringify(expected))issues.push('filter results');
+   const tag=document.querySelector('#tagsRow button');
+   if(!tag)issues.push('missing tag');else{tag.click();if(!params().get('tag')||params().get('q')!=='dating'||params().get('category')!=='dating-advice'||params().get('sort')!=='title')issues.push('tag state')}
+   document.getElementById('clearBtn').click();
+   if(location.search||q.value||cat.value||sort.value!=='newest'||document.querySelectorAll('#postsGrid article').length!==12)issues.push('clear');
+   return issues;
+ }
+ function footerOrder(){const f=document.querySelector('#siteFooter'),r=document.querySelector('.topic-related');return !!f&&!!r&&Boolean(r.compareDocumentPosition(f)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!document.getElementById('quizRoot')}
+ for(const [width,mobile] of [[320,true],[768,false],[1440,false]]){
+   for(const h of config){
+     await visit('/blog/'+h.slug+'/',width,mobile);
+     const r=await evaluate('('+layout.toString()+')()');
+     assert.equal(r.count,h.articles.length,h.slug);assert.deepEqual(r.issues,[],h.slug+' '+width);assert.equal(r.grid,width<=560?1:width<=920?2:3,h.slug+' columns');assert.ok(r.overflow<=3,h.slug+' overflow '+JSON.stringify(r));assert.deepEqual(errors,[]);
+   }
+   await visit('/blog/',width,mobile,'?static=1');
+   const r=await evaluate('('+layout.toString()+')()');assert.equal(r.count,12);assert.deepEqual(r.issues,[]);assert.ok(r.overflow<=3,'static blog overflow '+JSON.stringify(r));
+   await visit('/blog/',width,mobile);
+   const live=await evaluate('('+layout.toString()+')()');assert.equal(live.count,12);assert.deepEqual(live.issues,[]);
+   const interactions=await evaluate('('+interact.toString()+')()');
+   assert.deepEqual(interactions,[],width+' blog filter behavior');assert.deepEqual(errors,[]);
+   await visit('/tests/attachment-style/',width,mobile);
+   assert.equal(await evaluate('('+footerOrder.toString()+')()'),true,'attachment-style footer order');
+   console.log('Topic polish Chromium',width,'8 hubs, static and dynamic blog cards, combined filters, quiz footer verified');
+ }
+}finally{await stopBrowser();await new Promise(r=>server.close(r))}

@@ -4,7 +4,7 @@
 Rules:
 - Indexable non-result index.html pages are discovered automatically.
 - All quiz result pages are always excluded from the sitemap.
-- <lastmod> comes from the latest Git commit touching an editorial page.
+- <lastmod> reflects the latest substantive page revision, not generated topic navigation.
 - Generated blog directories omit lastmod rather than publishing a stale date.
 - changefreq/priority are intentionally omitted because Google ignores them.
 """
@@ -12,12 +12,14 @@ Rules:
 from __future__ import annotations
 
 import argparse
+import json
 import html
 import re
 import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
+from generate_topic_links import Document, SCHEMA, crumb_candidates, decode, is_crumb, remove_related
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = "https://relationship.sbs"
@@ -52,21 +54,69 @@ def canonical(content: str) -> str | None:
     return html.unescape(match.group(1)).strip() if match else None
 
 
+def git(*args: str) -> str:
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True, encoding="utf-8")
+
+
+def editorial_fingerprint(source: str) -> tuple[str, str]:
+    """Ignore generated navigation, its stylesheet and breadcrumb data.
+    Preserve other markup, metadata, scripts and structured-data values.
+    """
+    source = remove_related(source)
+    doc = Document(source)
+    ranges = [(n.start, n.end) for n in crumb_candidates(doc)]
+    ranges += [(n.start, n.end) for n in doc.nodes
+               if n.tag == "link" and n.attrs.get("href") == "/assets/topic-links.css" and n.end is not None]
+    for start, end in sorted(ranges, reverse=True):
+        source = source[:start] + source[end:]
+
+    def without_breadcrumb(obj):
+        if isinstance(obj, list):
+            return [without_breadcrumb(x) for x in obj
+                    if not (isinstance(x, dict) and is_crumb(x))]
+        if isinstance(obj, dict):
+            return {k: without_breadcrumb(v) for k, v in obj.items()}
+        return obj
+
+    data = []
+    def extract(match):
+        value = decode(match[2])
+        if not (isinstance(value, dict) and is_crumb(value)):
+            filtered = without_breadcrumb(value)
+            if filtered:
+                data.append(filtered)
+        return ""
+    source = SCHEMA.sub(extract, source)
+    source = re.sub(r">\s+<", "><", source).strip()
+    return source, json.dumps(data, sort_keys=True, ensure_ascii=False)
+
+
+def has_generated_navigation(source: str) -> bool:
+    return "data-topic-breadcrumb" in source or "<!-- TOPIC_LINKS_START -->" in source
+
+
 def git_lastmod(path: Path) -> str:
     rel = path.relative_to(ROOT).as_posix()
-    try:
-        value = subprocess.check_output(
-            ["git", "log", "-1", "--format=%cs", "--", rel],
-            cwd=ROOT,
-            text=True,
-            stderr=subprocess.DEVNULL,
-        ).strip()
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        value = ""
-    if value:
-        return value
-    # New/uncommitted files should be rare in CI; fail rather than invent a date.
-    raise SystemExit(f"Could not determine lastmod from Git history: {rel}")
+    history = [line.split("\t", 1) for line in git("log", "--format=%H%x09%cs", "--", rel).splitlines() if line]
+    if not history:
+        raise SystemExit(f"Could not determine lastmod from Git history: {rel}")
+    if not (rel.startswith("blog/") or rel.startswith("tests/")):
+        return history[0][1]
+    newest = git("show", f"{history[0][0]}:{rel}")
+    if not has_generated_navigation(newest):
+        return history[0][1]
+    previous = editorial_fingerprint(newest)
+    for i, (sha, date) in enumerate(history[1:], 1):
+        try:
+            raw = git("show", f"{sha}:{rel}")
+            older = editorial_fingerprint(raw)
+        except (subprocess.CalledProcessError, ValueError):
+            return history[i-1][1]
+        if older != previous:
+            return history[i-1][1]
+        if not has_generated_navigation(raw):
+            return date
+    return history[-1][1]
 
 
 def discover() -> list[tuple[str, Path]]:

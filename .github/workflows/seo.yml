@@ -220,6 +220,12 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: python scripts/generate_sitemap.py --write
 
+      - name: Test static navigation, card structure and lastmod semantics
+        run: python scripts/test_topic_polish.py
+
+      - name: Test topic directories and combined blog filters in Chromium
+        run: node scripts/test_topic_polish_browser.mjs
+
       - name: Test retroactive jealousy scoring
         run: node --test scripts/test_retroactive_jealousy.mjs
 

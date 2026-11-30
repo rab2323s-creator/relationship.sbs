@@ -214,19 +214,20 @@ def related_block(source, links, label):
     articles = [a for a in doc.find("article") if h1[0].inside(a)]
     content = [a for a in doc.find("div") if h1[0].inside(a) and "article-content" in (a.attrs.get("class") or "").split()]
     mains = [a for a in doc.find("main") if h1[0].inside(a)]
+    footers = [n for n in doc.nodes if n.attrs.get("id") == "siteFooter" and n.start > h1[0].start]
+    require(len(footers) <= 1, "Ambiguous site footer")
+    footer = footers[0] if footers else None
     if content or articles or mains:
         target = (content or articles or mains)[-1]
-        point = target.end_start
+        point = min(target.end_start, footer.start) if footer else target.end_start
     else:
-        # Keep the new section outside any quiz form or script. The global
-        # footer is a stable fallback on older static templates.
-        footers = [n for n in doc.nodes if n.tag == "footer" and n.attrs.get("id") == "siteFooter" and n.start > h1[0].start]
-        require(len(footers) == 1, "No safe editorial insertion point")
-        point = footers[0].start
-        require(not any(n.tag in ("form", "script", "style", "template") and n.start < point < (n.end or len(source)) for n in doc.nodes), "Unsafe fallback insertion point")
+        # Legacy pages without a closed editorial container use the global footer.
+        require(footer, "No safe editorial insertion point")
+        point = footer.start
         block = '<div class="wrap">' + block + '</div>'
         # Keep the wrapper inside the generated markers for idempotence.
         block = block.replace('<div class="wrap">\n<!-- TOPIC_LINKS_START -->\n', '\n<!-- TOPIC_LINKS_START -->\n<div class="wrap">').replace('\n<!-- TOPIC_LINKS_END -->\n</div>', '</div>\n<!-- TOPIC_LINKS_END -->\n')
+    require(not any(n.tag in ("form", "script", "style", "template", "footer") and n.start < point < (n.end or len(source)) for n in doc.nodes), "Unsafe editorial insertion point")
     return source[:point] + block + source[point:]
 
 def validate_original(before, after, route, breadcrumb=False):
@@ -261,6 +262,11 @@ def validate_original(before, after, route, breadcrumb=False):
         require([(BASE+n.attrs["href"], text(new.raw(n))) for n in inside] == [(x["item"],x["name"]) for x in crumbs[:-1]], f"Visible/schema mismatch: {route}")
         current = [n for n in new.nodes if n.inside(navs[0]) and n.attrs.get("aria-current") == "page"]
         require(len(current) == 1 and text(new.raw(current[0])) == crumbs[-1]["name"] and crumbs[-1]["item"] == BASE+route, f"Wrong current crumb: {route}")
+    generated = [n for n in new.nodes if n.tag == "section" and "topic-related" in (n.attrs.get("class") or "").split()]
+    footers = [n for n in new.nodes if n.attrs.get("id") == "siteFooter"]
+    require(len(generated) <= 1, f"Duplicate related section: {route}")
+    if generated and footers:
+        require(generated[0].end is not None and generated[0].end <= footers[0].start, f"Related links after footer: {route}")
     for href in new.links() - old.links():
         require(file_for(href).is_file(), f"Missing generated target: {route} -> {href}")
 
