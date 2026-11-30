@@ -200,6 +200,14 @@ jobs:
         if: github.event_name != 'push'
         run: node scripts/generate_blog_hubs.mjs --check
 
+      - name: Generate static topic links on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: python scripts/generate_topic_links.py --write
+
+      - name: Verify static topic links on pull requests and manual runs
+        if: github.event_name != 'push'
+        run: python scripts/generate_topic_links.py --check
+
       - name: Noindex all result pages on main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: python scripts/noindex_result_pages.py --write
@@ -343,6 +351,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             node scripts/generate_blog_hubs.mjs --write
+            python scripts/generate_topic_links.py --write
             python scripts/noindex_result_pages.py --write
             python scripts/generate_sitemap.py --write
             python scripts/seo_audit.py

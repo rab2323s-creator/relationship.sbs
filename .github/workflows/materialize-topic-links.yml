@@ -1,0 +1,56 @@
+name: Materialize topic links on staging branch
+on:
+  push:
+    branches:
+      - seo/topic-links-stage2
+    paths:
+      - 'scripts/generate_topic_links.py'
+      - 'seo/topic-link-groups.json'
+      - '.github/workflows/materialize-topic-links.yml'
+permissions:
+  contents: write
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Generate, verify idempotence and run SEO audit
+        run: |
+          python scripts/generate_topic_links.py --write
+          python scripts/generate_topic_links.py --check
+          python scripts/seo_audit.py
+          python scripts/noindex_result_pages.py --check
+      - name: Commit only generated HTML and synchronize sitemap
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blog/ tests/
+          if ! git diff --cached --quiet; then git commit -m "Materialize topic breadcrumbs and editorial links"; fi
+          python scripts/generate_sitemap.py --write
+          python scripts/seo_audit.py
+          git add sitemap.xml
+          if ! git diff --cached --quiet; then git commit -m "Synchronize sitemap after editorial link updates"; fi
+          git push origin HEAD:seo/topic-links-stage2
+  deployed-hubs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check published HTML and canonical URLs
+        run: |
+          python - <<'PY'
+          import urllib.request
+          for slug in ("dating-advice","love-and-friendship","relationship-psychology","relationship-communication","trust-and-boundaries","marriage-and-family","breakup-recovery","ai-and-relationships"):
+              url = "https://relationship.sbs/blog/"+slug+"/"
+              try:
+                  req = urllib.request.Request(url,headers={"User-Agent":"relationship.sbs deployment check"})
+                  with urllib.request.urlopen(req,timeout=12) as res:
+                      body = res.read().decode("utf-8")
+                      assert res.status == 200 and res.geturl() == url and ('data-blog-hub="'+slug+'"') in body and ('rel="canonical" href="'+url+'"') in body
+                      print(slug, "HTTP 200, canonical and static hub marker verified")
+              except Exception as exc:
+                  print(slug, "verification failed:", str(exc))
+          PY

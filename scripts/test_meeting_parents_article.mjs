@@ -14,7 +14,13 @@ test('article is static, unique, indexable and discoverable',()=>{
  assert.match(page,/<link rel="canonical" href="https:\/\/relationship\.sbs\/blog\/meeting-your-partners-parents\/"/);
  assert.equal((page.match(/<h1\b/g)||[]).length,1);
  assert.equal((page.match(/id="question-\d+"/g)||[]).length,25);
- assert.equal((page.match(/<h2>/g)||[]).length,15);
+ const related=page.match(/<!-- TOPIC_LINKS_START -->[\s\S]*?<!-- TOPIC_LINKS_END -->/g)||[];
+ assert.equal(related.length,1);
+ assert.equal((related[0].match(/<h2>/g)||[]).length,1);
+ assert.match(related[0],/<h2>Related guides and self-reflection<\/h2>/);
+ const editorial=page.replace(/<!-- TOPIC_LINKS_START -->[\s\S]*?<!-- TOPIC_LINKS_END -->/g,"");
+ assert.equal((editorial.match(/<h2>/g)||[]).length,15);
+ assert.match(page,/<nav[^>]*data-topic-breadcrumb[^>]*>[\s\S]*?href="\/blog\/marriage-and-family\/"[\s\S]*?<\/nav>/);
  assert.match(page,/48-Hour Checklist/);assert.match(page,/What to Bring When Meeting/);
  assert.match(page,/Questions to Ask Your Boyfriend/);
  assert.match(page,/fictional/);assert.match(page,/not a scientifically validated scale/);
@@ -35,6 +41,8 @@ test('structured data is real, consistent with visible page and without deprecat
  const objects=JSON.parse(m[1])['@graph'];
  const byType=type=>objects.find(x=>x['@type']===type);
  assert.ok(byType('BlogPosting'));assert.ok(byType('BreadcrumbList'));assert.ok(byType('WebPage'));
+ assert.deepEqual(byType('BreadcrumbList').itemListElement.map(x=>x.item),['https://relationship.sbs/','https://relationship.sbs/blog/','https://relationship.sbs/blog/marriage-and-family/','https://relationship.sbs/blog/meeting-your-partners-parents/']);
+ assert.deepEqual(byType('BreadcrumbList').itemListElement.map(x=>x.position),[1,2,3,4]);
  assert.equal(byType('BlogPosting').datePublished,'2026-11-20');
  assert.equal(byType('BlogPosting').author['@type'],'Organization');
  assert.equal(byType('BlogPosting').mainEntityOfPage['@id'],'https://relationship.sbs/blog/meeting-your-partners-parents/#webpage');
