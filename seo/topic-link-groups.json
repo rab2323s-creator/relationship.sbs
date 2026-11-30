@@ -1,0 +1,402 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "name": "First and second dates",
+      "articles": [
+        "we-made-plans-and-he-never-texted",
+        "what-to-text-after-a-first-date",
+        "what-to-talk-about-on-a-first-date",
+        "how-to-kiss-for-the-first-time",
+        "second-date-ideas",
+        "cheap-first-date-ideas",
+        "sex-on-first-date"
+      ],
+      "tests": [
+        "should-i-ask-them-out"
+      ]
+    },
+    {
+      "name": "Meeting people and flirting",
+      "articles": [
+        "how-to-meet-people-without-dating-apps",
+        "how-to-flirt-in-person",
+        "questions-to-ask-your-crush-over-text",
+        "friendfluence-dating",
+        "dating-a-coworker"
+      ],
+      "tests": [
+        "flirting-style-quiz"
+      ]
+    },
+    {
+      "name": "Texting signals",
+      "articles": [
+        "he-texts-every-day-but-never-makes-plans",
+        "left-on-read-meaning",
+        "dry-texting-meaning",
+        "what-does-k-mean",
+        "signs-he-is-losing-interest",
+        "how-to-know-if-someone-likes-you"
+      ],
+      "tests": [
+        "does-he-like-me"
+      ]
+    },
+    {
+      "name": "Unclear dating intentions",
+      "articles": [
+        "talking-stage-meaning",
+        "benching-in-dating",
+        "slow-fade-dating",
+        "ghosted-after-first-date",
+        "breadcrumbing-in-dating",
+        "orbiting-in-dating",
+        "situationship-signs",
+        "signs-you-are-a-rebound",
+        "cuffing-season"
+      ],
+      "tests": [
+        "situationship-quiz"
+      ]
+    },
+    {
+      "name": "Dating boundaries and attraction",
+      "articles": [
+        "floodlighting-in-dating",
+        "the-ick-dating",
+        "soft-launch-relationship"
+      ],
+      "tests": []
+    },
+    {
+      "name": "Dating apps",
+      "articles": [
+        "dating-app-addiction",
+        "red-flags-dating-apps"
+      ],
+      "tests": [
+        "dating-app-burnout-quiz"
+      ]
+    },
+    {
+      "name": "Romantic celebrations",
+      "articles": [
+        "birthday-wishes-for-boyfriend",
+        "new-years-eve-date-ideas",
+        "christmas-gifts-for-boyfriend",
+        "anniversary-gifts-by-year",
+        "meaningful-romantic-gifts",
+        "date-night-ideas-for-couples",
+        "promise-ring-meaning"
+      ],
+      "tests": []
+    },
+    {
+      "name": "Love and emotional connection",
+      "articles": [
+        "when-to-say-i-love-you",
+        "how-to-know-if-someone-really-loves-you",
+        "is-love-at-first-sight-real",
+        "love-language-explained",
+        "love-language-self-assessment"
+      ],
+      "tests": [
+        "love-language"
+      ]
+    },
+    {
+      "name": "Friendship and platonic love",
+      "articles": [
+        "platonic-date-meaning",
+        "platonic-relationship-meaning",
+        "how-to-make-friends-as-an-adult",
+        "how-to-end-a-friendship"
+      ],
+      "tests": [
+        "one-sided-friendship-quiz"
+      ]
+    },
+    {
+      "name": "Attraction and identity",
+      "articles": [
+        "in-love-with-same-sex-best-friend",
+        "aromantic-vs-asexual"
+      ],
+      "tests": []
+    },
+    {
+      "name": "Attachment styles",
+      "articles": [
+        "fearful-avoidant-attachment",
+        "dismissive-avoidant-attachment",
+        "why-do-avoidants-pull-away",
+        "what-is-attachment-style",
+        "anxious-attachment-signs",
+        "avoidant-attachment-texting",
+        "secure-attachment-habits",
+        "push-pull-relationship-pattern"
+      ],
+      "tests": [
+        "attachment-style"
+      ]
+    },
+    {
+      "name": "Anxiety and reassurance",
+      "articles": [
+        "emotional-permanence-in-relationships",
+        "relationship-anxiety-or-gut-feeling",
+        "stop-overthinking-texts",
+        "retroactive-jealousy"
+      ],
+      "tests": [
+        "relationship-anxiety"
+      ]
+    },
+    {
+      "name": "Emotional distance and intimacy",
+      "articles": [
+        "emotional-detachment-in-relationships",
+        "fear-of-intimacy",
+        "emotional-unavailability"
+      ],
+      "tests": [
+        "emotional-availability"
+      ]
+    },
+    {
+      "name": "Self-awareness and idealization",
+      "articles": [
+        "self-sabotaging-relationships",
+        "people-pleasing-in-relationships",
+        "falling-in-love-with-potential",
+        "limerence-explained",
+        "twin-flame-meaning",
+        "why-love-calculators-feel-so-accurate"
+      ],
+      "tests": []
+    },
+    {
+      "name": "Psychology case study",
+      "articles": [
+        "love-has-won-cult-of-mother-god"
+      ],
+      "tests": []
+    },
+    {
+      "name": "Conflict repair and emotional needs",
+      "articles": [
+        "emotional-invalidation-in-relationships",
+        "how-to-apologize-to-your-partner",
+        "resentment-in-relationships",
+        "stonewalling-in-a-relationship",
+        "fair-fighting-rules",
+        "communication-needs",
+        "emotional-safety-in-relationships"
+      ],
+      "tests": [
+        "conflict-style"
+      ]
+    },
+    {
+      "name": "Shared responsibilities",
+      "articles": [
+        "weekly-relationship-check-in",
+        "how-to-talk-about-money-with-your-partner",
+        "mental-load-in-relationships",
+        "emotionally-exhausted-in-a-relationship"
+      ],
+      "tests": []
+    },
+    {
+      "name": "Closeness and disconnection",
+      "articles": [
+        "partner-always-on-phone-phubbing",
+        "feeling-lonely-in-a-relationship",
+        "intimacy-changes-long-term-relationships"
+      ],
+      "tests": [
+        "emotional-intimacy"
+      ]
+    },
+    {
+      "name": "Infidelity and trust repair",
+      "articles": [
+        "financial-infidelity",
+        "can-a-relationship-survive-cheating",
+        "why-do-people-cheat",
+        "micro-cheating",
+        "emotional-cheating",
+        "why-dont-i-trust-my-partner",
+        "trust-building-actions"
+      ],
+      "tests": []
+    },
+    {
+      "name": "Privacy and boundaries",
+      "articles": [
+        "should-couples-share-location",
+        "help-im-in-a-secret-relationship",
+        "red-flags-vs-boundaries",
+        "healthy-boundaries-script",
+        "boundaries-vs-control"
+      ],
+      "tests": [
+        "boundaries-test"
+      ]
+    },
+    {
+      "name": "Harmful relationship dynamics",
+      "articles": [
+        "future-faking",
+        "love-bombing",
+        "relationship-trauma",
+        "trauma-bonding",
+        "toxic-relationship-signs",
+        "gaslighting-in-relationships",
+        "weaponized-incompetence-in-relationships"
+      ],
+      "tests": []
+    },
+    {
+      "name": "Marriage decisions and commitment",
+      "articles": [
+        "how-to-write-wedding-vows",
+        "meeting-your-partners-parents",
+        "should-you-get-a-prenup",
+        "interfaith-relationships-before-marriage",
+        "dating-someone-with-different-political-views"
+      ],
+      "tests": [
+        "are-we-ready-for-marriage"
+      ]
+    },
+    {
+      "name": "Family planning and parenting",
+      "articles": [
+        "relationship-problems-after-having-a-baby",
+        "dating-someone-with-kids",
+        "partner-doesnt-want-kids-but-i-do"
+      ],
+      "tests": []
+    },
+    {
+      "name": "Baby names",
+      "articles": [
+        "cool-baby-boy-names",
+        "beautiful-baby-girl-names"
+      ],
+      "tests": []
+    },
+    {
+      "name": "Relationship arrangements",
+      "articles": [
+        "living-apart-together",
+        "what-is-an-open-relationship",
+        "age-gap-relationships",
+        "long-distance-relationship-no-end-date",
+        "moving-in-together-checklist",
+        "sleep-divorce"
+      ],
+      "tests": []
+    },
+    {
+      "name": "Health and relationship support",
+      "articles": [
+        "perimenopause-and-relationships",
+        "dating-an-autistic-partner",
+        "adhd-and-relationships",
+        "dating-someone-in-recovery",
+        "chronic-illness-and-relationships",
+        "my-partner-is-a-hoarder",
+        "relationship-problems-after-miscarriage"
+      ],
+      "tests": []
+    },
+    {
+      "name": "Family stress and connection",
+      "articles": [
+        "partner-lost-job-relationship",
+        "set-boundaries-with-parents",
+        "emotionally-unavailable-husband"
+      ],
+      "tests": []
+    },
+    {
+      "name": "Ending or pausing a relationship",
+      "articles": [
+        "how-to-break-up-with-someone-you-live-with",
+        "taking-a-break-in-a-relationship",
+        "silent-divorce"
+      ],
+      "tests": [
+        "should-we-break-up"
+      ]
+    },
+    {
+      "name": "Breakup recovery and ex partners",
+      "articles": [
+        "dreaming-about-your-ex",
+        "why-do-exes-come-back-after-a-breakup",
+        "how-to-get-over-a-breakup",
+        "why-you-miss-someone-who-was-bad-for-you",
+        "why-does-my-ex-watch-my-stories-but-never-text-me",
+        "no-contact-after-breakup"
+      ],
+      "tests": [
+        "am-i-over-my-ex-quiz"
+      ]
+    },
+    {
+      "name": "Dating after loss or divorce",
+      "articles": [
+        "dating-after-divorce",
+        "dating-after-losing-a-spouse"
+      ],
+      "tests": []
+    },
+    {
+      "name": "AI intimacy and infidelity",
+      "articles": [
+        "why-chatgpt-refuses-cheating-messages",
+        "is-character-ai-cheating",
+        "my-ai-girlfriend-is-cheating-on-me",
+        "is-having-an-ai-girlfriend-cheating",
+        "emotionally-attached-to-ai",
+        "ai-cheating-in-relationships"
+      ],
+      "tests": [
+        "ai-cheating-quiz"
+      ]
+    },
+    {
+      "name": "AI privacy and private messages",
+      "articles": [
+        "ai-girlfriend-chat-privacy",
+        "can-chatgpt-read-whatsapp-messages",
+        "partner-shares-private-messages-with-chatgpt"
+      ],
+      "tests": []
+    },
+    {
+      "name": "AI advice and authentic communication",
+      "articles": [
+        "asking-chatgpt-instead-of-my-partner",
+        "partner-uses-chatgpt-to-text-me",
+        "chatgpt-third-voice-in-relationships",
+        "chatgpt-relationship-advice"
+      ],
+      "tests": []
+    },
+    {
+      "name": "AI dating technology and safety",
+      "articles": [
+        "ai-romance-scams",
+        "chatgpt-dating-profile-prompts",
+        "ai-dating-profile-photos",
+        "ai-dating-bots"
+      ],
+      "tests": []
+    }
+  ]
+}

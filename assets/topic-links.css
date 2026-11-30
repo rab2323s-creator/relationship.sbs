@@ -1,0 +1,11 @@
+/* Scoped editorial navigation; does not alter quiz or article layouts. */
+.topic-path { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem .55rem; margin-block:0 .9rem; font-size:.85rem; line-height:1.55; color:inherit; min-width:0; overflow-wrap:anywhere; }
+.topic-path a { color:inherit; text-decoration:underline; text-underline-offset:.18em; }
+.topic-path-separator { opacity:.65; }
+.topic-path [aria-current="page"] { font-weight:500; }
+.topic-related { grid-column:1 / -1; min-width:0; margin-block:1.5rem; padding:1rem; border:1px solid var(--line,#a5a5a5); border-radius:12px; overflow-wrap:anywhere; color:inherit; }
+.topic-related h2 { margin:0 0 .65rem; font-size:1.15rem; line-height:1.35; }
+.topic-related ul { margin:0; padding-inline-start:1.25rem; }
+.topic-related li { margin-block:.45rem; }
+.topic-related a { color:inherit; text-decoration:underline; text-underline-offset:.18em; }
+.topic-path a:focus-visible,.topic-related a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
