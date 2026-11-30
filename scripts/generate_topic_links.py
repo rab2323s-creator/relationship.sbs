@@ -207,15 +207,27 @@ def related_block(source, links, label):
         return source
     block = "\n<!-- TOPIC_LINKS_START -->\n" + '<section class="topic-related" aria-label="' + esc(label) + '"><h2>' + esc(label) + '</h2><ul>' + "".join(f'<li><a href="{esc(route)}">{esc(name)}</a></li>' for route, name in new) + "</ul></section>\n<!-- TOPIC_LINKS_END -->\n"
     doc = Document(source)
-    mains = doc.find("main")
-    require(len(mains) == 1, "Expected unique main")
-    main = mains[0]
     h1 = doc.find("h1")
-    # Keep additions within the editorial column of an article layout.
-    articles = [a for a in doc.find("article") if h1 and h1[0].inside(a)]
-    content = [a for a in doc.find("div") if h1 and h1[0].inside(a) and "article-content" in (a.attrs.get("class") or "").split()]
-    target = content[-1] if content else articles[-1] if articles else main
-    return source[:target.end_start] + block + source[target.end_start:]
+    require(len(h1) == 1, "Expected a unique page heading")
+    # Legacy templates do not always use a closed main element. Prefer
+    # the editorial column, then the innermost main enclosing the heading.
+    articles = [a for a in doc.find("article") if h1[0].inside(a)]
+    content = [a for a in doc.find("div") if h1[0].inside(a) and "article-content" in (a.attrs.get("class") or "").split()]
+    mains = [a for a in doc.find("main") if h1[0].inside(a)]
+    if content or articles or mains:
+        target = (content or articles or mains)[-1]
+        point = target.end_start
+    else:
+        # Keep the new section outside any quiz form or script. The global
+        # footer is a stable fallback on older static templates.
+        footers = [n for n in doc.nodes if n.tag == "footer" and n.attrs.get("id") == "siteFooter" and n.start > h1[0].start]
+        require(len(footers) == 1, "No safe editorial insertion point")
+        point = footers[0].start
+        require(not any(n.tag in ("form", "script", "style", "template") and n.start < point < (n.end or len(source)) for n in doc.nodes), "Unsafe fallback insertion point")
+        block = '<div class="wrap">' + block + '</div>'
+        # Keep the wrapper inside the generated markers for idempotence.
+        block = block.replace('<div class="wrap">\n<!-- TOPIC_LINKS_START -->\n', '\n<!-- TOPIC_LINKS_START -->\n<div class="wrap">').replace('\n<!-- TOPIC_LINKS_END -->\n</div>', '</div>\n<!-- TOPIC_LINKS_END -->\n')
+    return source[:point] + block + source[point:]
 
 def validate_original(before, after, route, breadcrumb=False):
     old, new = Document(before), Document(after)
@@ -329,7 +341,10 @@ def main():
         quiz_ids = list(dict.fromkeys(direct[slug] + group["tests"]))
         quiz_ids = [s for s in quiz_ids if url("tests",s) not in existing[slug]][:1]
         links = peer_links + [(url("tests",s),test_title(s)) for s in quiz_ids]
-        out = related_block(out, links, "Related guides and self-reflection")
+        try:
+            out = related_block(out, links, "Related guides and self-reflection")
+        except ValueError as exc:
+            raise ValueError(f"{route}: {exc}") from exc
         validate_original(clean, out, route, True)
         if out != before:
             changes[file_for(route)] = out
@@ -344,7 +359,10 @@ def main():
         m = re.fullmatch(r"/blog/([a-z0-9-]+)/",guide)
         if m and m[1] in article_titles:
             links.insert(0,(guide,article_titles[m[1]]))
-        out = related_block(clean,links,"Explore related relationship guides")
+        try:
+            out = related_block(clean,links,"Explore related relationship guides")
+        except ValueError as exc:
+            raise ValueError(f"{route}: {exc}") from exc
         if out != clean:
             out = with_css(out)
         validate_original(clean,out,route)
