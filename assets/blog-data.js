@@ -3,6 +3,19 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "zombieing-in-dating",
+  title: "Zombieing in Dating: Why Ghosters Come Back and What to Text When They Do",
+  excerpt: "Someone ghosted you and suddenly came back? Learn what zombieing means, why ghosters return, 18 texts to send, and how to tell if a second chance is worth it.",
+  date: "2026-12-05",
+  readingMinutes: 15,
+  tags: ["Zombieing in Dating","Zombieing Meaning","Why Ghosters Come Back","What to Text a Ghoster","Dating Boundaries"],
+  category: "Dating & Relationships",
+  cover: "/assets/images/blog/zombieing-in-dating/the-message-from-autumn.svg",
+  featured: true
+},
+
+
+{
   slug: "why-chatgpt-refuses-cheating-messages",
   title: "Why Does ChatGPT Refuse to Help With Cheating in a Relationship?",
   excerpt: "ChatGPT says it can't help write a message that facilitates cheating in a relationship? Learn what the refusal means, what it cannot prove and how to respond.",
