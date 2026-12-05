@@ -1835,13 +1835,14 @@ featured: true
   },
   {
     slug: "emotional-unavailability",
-    title: "Emotionally Unavailable: 12 Signs, Meaning & What to Do",
-    excerpt: "What emotional unavailability means, signs in a partner or yourself, and how to separate a hard season from a repeated pattern.",
+    title: "Emotionally Unavailable: Meaning, 15 Signs & What to Do",
+    excerpt: "Learn what emotionally unavailable means, 15 revealing signs, how to tell distance from stress, and what to do when you or your partner struggle with closeness.",
     date: "2026-01-29",
-    readingMinutes: 7,
+    updatedDate: "2026-12-05",
+    readingMinutes: 17,
     tags: ["Dating", "Psychology"],
     category: "Psychology",
-    cover: "/assets/img/blog/default.webp",
+    cover: "/assets/og/emotional-availability.webp",
     featured: false
   },
   {

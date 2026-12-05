@@ -219,6 +219,5 @@ window.BLOG_HUB_COVERS = {
   "no-contact-after-breakup": "/assets/og/relationship-tests-tools-guides.webp",
   "red-flags-dating-apps": "/assets/og/relationship-tests-tools-guides.webp",
   "trust-building-actions": "/assets/og/relationship-tests-tools-guides.webp",
-  "boundaries-vs-control": "/assets/og/relationship-tests-tools-guides.webp",
-  "emotional-unavailability": "/assets/og/relationship-tests-tools-guides.webp"
+  "boundaries-vs-control": "/assets/og/relationship-tests-tools-guides.webp"
 };
