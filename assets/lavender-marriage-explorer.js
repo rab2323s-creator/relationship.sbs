@@ -1,0 +1,11 @@
+/* Fictional terminology examples only. No network, storage or personal inputs. */
+(function(){
+"use strict";
+const by=id=>document.getElementById(id);
+const form=by("lavender-form");if(!form)return;
+const examples={"history":{"heading":"Historical lavender marriage","answer":"The motive of concealment or protection is central. Whether the spouses consent freely, love each other or have outside partners is a separate question."},"platonic":{"heading":"Platonic marriage","answer":"Some use modern lavender language, but platonic marriage is more precise about the bond. A queerplatonic label may fit only if chosen by the participants."},"qpr":{"heading":"Queerplatonic partnership (possible)","answer":"A QPR can be a meaningful non-romantic partnership without a wedding. The people involved decide whether the term suits them."},"mixed":{"heading":"Mixed-orientation marriage (possible)","answer":"Different orientations do not establish concealment, deception or an absence of love. Do not assume a marriage is lavender from this fact."},"practical":{"heading":"Marriage of convenience (possible)","answer":"The phrase describes practical motives, not necessarily sexual orientation, deception or non-romantic attachment. Legal and consent questions remain separate."},"unsafe":{"heading":"Consent and safety concern","answer":"The priority is free choice and confidential independent support, not finding a relationship label. Nobody should be forced to marry."},"unknown":{"heading":"Not enough information","answer":"You cannot infer someone's orientation or marriage motive from appearance or rumor. Respect their privacy."}};
+const heading=by("lavender-heading"),answer=by("lavender-answer");
+form.hidden=false;
+form.addEventListener("submit",event=>{event.preventDefault();const key=by("lavender-situation").value;const item=Object.prototype.hasOwnProperty.call(examples,key)?examples[key]:examples.unknown;heading.textContent=item.heading;answer.textContent=item.answer;});
+form.addEventListener("change",()=>{heading.textContent="A marriage label cannot tell the whole story.";answer.textContent="Choose a fictional situation and select Explain the difference.";});
+})();

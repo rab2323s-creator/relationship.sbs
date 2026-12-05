@@ -3,6 +3,19 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "lavender-marriage-meaning",
+  title: "What Is a Lavender Marriage? Meaning, History and Why People Choose It Today",
+  excerpt: "What is a lavender marriage? Explore its LGBTQ+ history, modern meaning, 7 realistic examples and how it differs from a platonic marriage or queerplatonic bond.",
+  date: "2026-12-05",
+  readingMinutes: 16,
+  tags: ["Lavender Marriage","Lavender Marriage Meaning","Modern Lavender Marriage","Platonic Marriage","Queer History"],
+  category: "Identity & Attraction",
+  cover: "/assets/images/blog/lavender-marriage-meaning/the-violet-ribbon.svg",
+  featured: true
+},
+
+
+{
   slug: "should-couples-share-phone-passwords",
   title: "Should Couples Share Phone Passwords? Privacy, Trust and Healthy Digital Boundaries",
   excerpt: "Should your partner know your phone password? Learn when sharing is healthy, when checking becomes control, and build a free digital privacy agreement.",

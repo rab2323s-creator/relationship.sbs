@@ -43,6 +43,7 @@ window.BLOG_HUBS = [
     "slug": "love-and-friendship",
     "name": "Love, Romance & Friendship",
     "articles": [
+      "lavender-marriage-meaning",
       "platonic-date-meaning",
       "birthday-wishes-for-boyfriend",
       "promise-ring-meaning",
