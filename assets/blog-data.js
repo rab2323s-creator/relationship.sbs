@@ -3,6 +3,19 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "should-couples-share-phone-passwords",
+  title: "Should Couples Share Phone Passwords? Privacy, Trust and Healthy Digital Boundaries",
+  excerpt: "Should your partner know your phone password? Learn when sharing is healthy, when checking becomes control, and build a free digital privacy agreement.",
+  date: "2026-12-05",
+  readingMinutes: 16,
+  tags: ["Should Couples Share Phone Passwords","Phone Privacy in Relationships","Privacy vs Secrecy","Digital Boundaries","Relationship Trust"],
+  category: "Dating & Relationships",
+  cover: "/assets/images/blog/should-couples-share-phone-passwords/two-phones-one-table.svg",
+  featured: true
+},
+
+
+{
   slug: "zombieing-in-dating",
   title: "Zombieing in Dating: Why Ghosters Come Back and What to Text When They Do",
   excerpt: "Someone ghosted you and suddenly came back? Learn what zombieing means, why ghosters return, 18 texts to send, and how to tell if a second chance is worth it.",

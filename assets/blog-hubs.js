@@ -115,6 +115,7 @@ window.BLOG_HUBS = [
     "slug": "trust-and-boundaries",
     "name": "Trust, Boundaries & Toxic Relationships",
     "articles": [
+      "should-couples-share-phone-passwords",
       "financial-infidelity",
       "should-couples-share-location",
       "can-a-relationship-survive-cheating",
