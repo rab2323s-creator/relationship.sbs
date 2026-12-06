@@ -1,6 +1,16 @@
 /* tests-index.js — lightweight home index */
 window.TEST_INDEX = [
 {
+  "id": "ai_emotional_dependence_quiz",
+  "slug": "ai-emotional-dependence-quiz",
+  "title": "Am I Too Attached to AI? Free AI Emotional Dependence Quiz",
+  "blurb": "18 private questions, five independent percentages and personalized next steps about emotional reliance, daily habits, life impact, social support and disengagement. Non-diagnostic.",
+  "time": "4–6 min",
+  "guide": "/blog/emotionally-attached-to-ai/",
+  "intent": "quiz"
+},
+
+{
   "id": "ai_cheating_quiz",
   "slug": "ai-cheating-quiz",
   "title": "AI Cheating Quiz: Has AI Crossed Your Relationship Boundaries?",
