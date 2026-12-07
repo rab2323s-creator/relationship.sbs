@@ -16,7 +16,9 @@ test("new article matches existing design, title, canonicals and search intent",
   assert.match(page,/name="robots" content="index,follow/);
   assert.match(page,/rel="canonical" href="https:\/\/relationship\.sbs\/blog\/aromantic-vs-asexual\/"/);
   assert.equal((page.match(/<h1>/g)||[]).length,1);
-  assert.equal((page.match(/<h2>/g)||[]).length,19);
+  // Generated topic navigation may add an H2 without changing editorial content.
+  const editorialPage=page.replace(/<!-- TOPIC_LINKS_START -->[\s\S]*?<!-- TOPIC_LINKS_END -->/g,"");
+  assert.equal((editorialPage.match(/<h2>/g)||[]).length,19);
   assert.equal((page.match(/class="aa-answer"/g)||[]).length,19);
   assert.match(page,/Aromantic vs\. Asexual: Meaning, Differences &amp; Real Examples/);
   for(const term of ["aromantic meaning","aroace meaning","aromantic spectrum","greyromantic meaning","demiromantic meaning","romantic vs sexual attraction"]){
