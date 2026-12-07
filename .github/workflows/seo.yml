@@ -11,6 +11,16 @@ permissions:
   contents: write
 
 jobs:
+  ex-reconciliation-focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node --test scripts/test_ex_reconciliation.mjs
+
   ai-emotional-dependence-focused:
     runs-on: ubuntu-latest
     timeout-minutes: 5

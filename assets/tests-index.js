@@ -1,6 +1,16 @@
 /* tests-index.js — lightweight home index */
 window.TEST_INDEX = [
 {
+  "id": "ex_reconciliation_readiness",
+  "slug": "should-i-get-back-with-my-ex-quiz",
+  "title": "Should I Get Back With My Ex? Free Reconciliation Readiness Quiz",
+  "blurb": "20 original questions, five readiness percentages and a private reflection profile about breakup causes, real change, mutual choice, motivation and future fit. Safety and consent override the score.",
+  "time": "4–6 min",
+  "guide": "/blog/why-do-exes-come-back-after-a-breakup/",
+  "intent": "quiz"
+},
+
+{
   "id": "ai_emotional_dependence_quiz",
   "slug": "ai-emotional-dependence-quiz",
   "title": "Am I Too Attached to AI? Free AI Emotional Dependence Quiz",
