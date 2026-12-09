@@ -10,7 +10,7 @@ window.BLOG_POSTS = [
   readingMinutes: 18,
   tags: ["3-3-3 Rule in Dating","333 Dating Rule","Three Month Dating Rule","Dating Timeline","Relationship Intentions"],
   category: "Dating & Relationships",
-  cover: "/assets/images/blog/3-3-3-rule-in-dating/three-moments-one-table.svg",
+  cover: "/assets/images/blog/3-3-3-rule-in-dating/3-3-3-dating-rule-relationship-timeline.webp",
   featured: true
 },
 
