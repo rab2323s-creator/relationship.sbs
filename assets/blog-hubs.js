@@ -4,6 +4,7 @@ window.BLOG_HUBS = [
     "slug": "dating-advice",
     "name": "Dating & Attraction",
     "articles": [
+      "3-3-3-rule-in-dating",
       "zombieing-in-dating",
       "we-made-plans-and-he-never-texted",
       "what-to-text-after-a-first-date",

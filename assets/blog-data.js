@@ -3,6 +3,19 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "3-3-3-rule-in-dating",
+  title: "What Is the 3-3-3 Rule in Dating? 3 Dates, 3 Weeks, 3 Months",
+  excerpt: "What is the 3-3-3 rule in dating? Learn what to look for after 3 dates, 3 weeks and 3 months, with 9 questions to tell if your relationship is progressing.",
+  date: "2026-12-09",
+  readingMinutes: 18,
+  tags: ["3-3-3 Rule in Dating","333 Dating Rule","Three Month Dating Rule","Dating Timeline","Relationship Intentions"],
+  category: "Dating & Relationships",
+  cover: "/assets/images/blog/3-3-3-rule-in-dating/three-moments-one-table.svg",
+  featured: true
+},
+
+
+{
   slug: "lavender-marriage-meaning",
   title: "What Is a Lavender Marriage? Meaning, History and Why People Choose It Today",
   excerpt: "What is a lavender marriage? Explore its LGBTQ+ history, modern meaning, 7 realistic examples and how it differs from a platonic marriage or queerplatonic bond.",
