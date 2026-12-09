@@ -3,6 +3,19 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "chatgpt-shared-links-relationship-privacy",
+  title: "If I Share a ChatGPT Chat, Can They See My Other Chats?",
+  excerpt: "Can your partner see your other ChatGPT chats through a shared link? Find out what is visible, how to revoke access, and what happens to saved copies.",
+  date: "2026-12-09",
+  readingMinutes: 16,
+  tags: ["ChatGPT Shared Link Privacy","ChatGPT History","AI Privacy","Relationship Trust","Digital Boundaries"],
+  category: "Dating & Relationships",
+  cover: "/assets/images/blog/chatgpt-shared-links-relationship-privacy/one-open-window.svg",
+  featured: true
+},
+
+
+{
   slug: "3-3-3-rule-in-dating",
   title: "What Is the 3-3-3 Rule in Dating? 3 Dates, 3 Weeks, 3 Months",
   excerpt: "What is the 3-3-3 rule in dating? Learn what to look for after 3 dates, 3 weeks and 3 months, with 9 questions to tell if your relationship is progressing.",

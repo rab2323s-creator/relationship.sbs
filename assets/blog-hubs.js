@@ -192,6 +192,7 @@ window.BLOG_HUBS = [
     "slug": "ai-and-relationships",
     "name": "AI & Relationships",
     "articles": [
+      "chatgpt-shared-links-relationship-privacy",
       "why-chatgpt-refuses-cheating-messages",
       "is-character-ai-cheating",
       "ai-romance-scams",
