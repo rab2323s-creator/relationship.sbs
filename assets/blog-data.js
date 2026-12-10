@@ -3,6 +3,19 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "relationship-escalator",
+  title: "What Is the Relationship Escalator? Meaning, Stages & Examples",
+  excerpt: "What is the relationship escalator? Explore its stages, 8 real-life examples, and how to build commitment without pressure to move in, marry or have children.",
+  date: "2026-12-10",
+  readingMinutes: 22,
+  tags: ["Relationship Escalator","Relationship Escalator Meaning","Relationship Milestones","Relationship Anarchy","Commitment"],
+  category: "Dating & Relationships",
+  cover: "/assets/images/blog/relationship-escalator/different-paths-same-horizon.svg",
+  featured: true
+},
+
+
+{
   slug: "chatgpt-shared-links-relationship-privacy",
   title: "If I Share a ChatGPT Chat, Can They See My Other Chats?",
   excerpt: "Can your partner see your other ChatGPT chats through a shared link? Find out what is visible, how to revoke access, and what happens to saved copies.",

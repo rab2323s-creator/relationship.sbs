@@ -143,6 +143,7 @@ window.BLOG_HUBS = [
     "slug": "marriage-and-family",
     "name": "Marriage, Family & Life",
     "articles": [
+      "relationship-escalator",
       "how-to-write-wedding-vows",
       "meeting-your-partners-parents",
       "cool-baby-boy-names",
