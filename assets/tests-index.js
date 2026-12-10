@@ -1,6 +1,16 @@
 /* tests-index.js — lightweight home index */
 window.TEST_INDEX = [
 {
+  "id": "partner_attraction_reflection",
+  "slug": "is-my-partner-still-attracted-to-me",
+  "title": "Is My Partner Still Attracted to Me? Free 15-Question Quiz",
+  "blurb": "15 private questions about your partner's observable expressions of attraction, initiative, closeness, changing circumstances and communication. Six nuanced profiles, no sign-up.",
+  "time": "3–4 min",
+  "guide": "/blog/intimacy-changes-long-term-relationships/",
+  "intent": "quiz"
+},
+
+{
   "id": "ex_reconciliation_readiness",
   "slug": "should-i-get-back-with-my-ex-quiz",
   "title": "Should I Get Back With My Ex? Free Reconciliation Readiness Quiz",
