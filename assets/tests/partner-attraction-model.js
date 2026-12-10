@@ -43,12 +43,90 @@ q("safety","dialogue","If you ask for clarity about attraction or say no to some
 ["I can speak freely and both of us can say no without punishment.",3,"You report freedom to express needs and limits."],["It is uncomfortable, but I believe we can discuss it respectfully.",2,"You report discomfort without an identified safety issue."],["I hold back because conversations usually end without understanding.",1,"You report difficulty expressing uncertainty."],["I fear threats, unwanted pressure, retaliation or humiliation.",0,"Your freedom and safety matter more than interpreting attraction.","safety"],["I am unsure or prefer not to answer.",null,"No conclusion about safety can be drawn from this answer."]])
 ];
 const profiles={
-present:{title:"Recognizable signs of interest",sub:"Your answers describe several ways your partner still chooses or responds to closeness.",intro:"These observations can be reassuring, but they are not confirmation of another person's internal feelings. Notice which kinds of connection matter to both of you rather than looking for constant proof."},
-context:{title:"Closeness seems to vary with circumstances",sub:"You report changes alongside recognizable moments of renewed connection.",intro:"Stress, health, time or privacy may be relevant, but the quiz cannot establish why. A conversation about the circumstances and your needs is more useful than deciding that the spark is gone."},
-distance:{title:"A sustained change deserves a conversation",sub:"Several of the behaviors you recognize as expressions of interest appear less available lately.",intro:"That does not establish lost attraction, infidelity or a lack of love. Name the specific changes and ask about your partner's experience without turning the result into an accusation."},
-mixed:{title:"Mixed signals — more clarity may help",sub:"Your observations include both connection and uncertainty.",intro:"Different areas can change independently. Focus on the most concrete examples rather than adding up isolated gestures or interpreting every decline as rejection."},
-unclear:{title:"Not enough information to interpret the pattern",sub:"Several answers are uncertain or do not fit your relationship.",intro:"This is a meaningful result, not a failure. You do not need to watch your partner or run a test on them. If it is safe, ask directly about the forms of closeness that matter to you."},
-safety:{title:"Your safety and freedom come first",sub:"At least one answer describes pressure, fear, retaliation or humiliation.",intro:"This is not evidence about attraction. You deserve freedom to decline contact and express needs. Consider trusted support from a safe device or setting, and avoid confrontation if it could put you at risk."}
+  "present": {
+    "title": "Yes — your partner still shows signs of attraction",
+    "sub": "Based on your answers, there are several recognizable signs that your partner continues to feel drawn toward you or enjoys closeness with you. The pattern is more consistent with ongoing interest than with a broad withdrawal of connection.",
+    "intro": "You may have taken this quiz because the excitement you remember from earlier in the relationship feels less obvious now. Attraction does not always announce itself through grand gestures or constant sexual initiation. Choosing time together, expressing enjoyment and responding with care can be meaningful, especially when they match the ways your partner has always communicated interest.",
+    "meaning": "Your answers point to behaviors that are still present in ordinary life, not simply words offered in response to a request for reassurance. That distinction matters. Even so, affection, care and sexual desire are different experiences. These observations cannot establish exactly what your partner feels internally or whether every kind of attraction is unchanged.",
+    "watch": "Notice what already works between you. If one particular form of intimacy is missing, you can raise that specific need without interpreting the rest of the relationship as a failure. You deserve clarity about what you need, not a constant stream of proof that you are desirable.",
+    "steps": [
+      "Choose one form of closeness you both already enjoy and make time for it without expectations.",
+      "Tell your partner one specific way they make you feel wanted, and ask what makes them feel wanted.",
+      "If a particular kind of attraction or intimacy worries you, discuss that concern directly rather than looking for new signs every day."
+    ],
+    "script": "“I love the moments when we naturally connect. I've been wondering how attraction and intimacy feel for you these days. Is there anything you'd like us to have more of, or do differently?”",
+    "takeaway": "There are encouraging signs in your answers. Build on the connection you can actually observe, while leaving room for your partner to describe their own feelings."
+  },
+  "context": {
+    "title": "Yes, there are signs of attraction — but closeness may be affected by circumstances",
+    "sub": "Your answers suggest that expressions of interest have not disappeared entirely. You notice them returning in some situations, while they are harder to recognize in others. That makes a complete loss of attraction an unsupported conclusion.",
+    "intro": "It can feel confusing to see your partner affectionate one day and unavailable the next. If you have been wondering whether something about you has changed, it is worth considering what else has changed around the relationship. Work, caregiving, fatigue, health, privacy and unresolved concerns can all affect how people make room for closeness. The fact that two things change together does not prove that one caused the other.",
+    "meaning": "Your pattern suggests that the circumstances in which you connect deserve attention. The important distinction is between the possibility of attraction and the opportunities or willingness to express it. A calmer day can reveal a welcome moment of closeness without proving what your partner feels at every other time. Your needs still matter even if a difficult period has an understandable explanation.",
+    "watch": "Look for whether your partner can acknowledge the change and participate in finding a workable way forward. Do not assume that reducing stress will automatically restore desire, or take responsibility for fixing every difficulty yourself. A shared response is different from one person carrying the entire relationship.",
+    "steps": [
+      "Name a concrete difference between the times you feel close and the times you do not.",
+      "Ask whether your partner notices the same pattern and what conditions they think matter.",
+      "Agree on one realistic, mutually welcome opportunity for connection; revisit it together rather than treating it as a test."
+    ],
+    "script": "“I've noticed that we sometimes feel close when things are calmer, but other times we seem far apart. I miss that connection. What has been affecting it for you, and is there something we both want to try?”",
+    "takeaway": "Your observations leave room for continuing attraction. Focus on the circumstances and the communication around it, rather than assuming either that everything is fine or that desire is gone."
+  },
+  "distance": {
+    "title": "Your partner may be losing attraction — the changes you report deserve attention",
+    "sub": "Your answers describe a sustained reduction in several familiar expressions of interest and closeness, including outside particularly busy or difficult moments. A change in attraction is one possible explanation, but it is not the only one.",
+    "intro": "If you have felt that you are the person who always starts the conversation, makes the plans or asks for affection, the uncertainty can become exhausting. A pattern like the one you describe is worth taking seriously. It does not mean you have become less attractive as a person, and it does not mean you should work harder to earn someone's desire.",
+    "meaning": "The most useful information here is that the change appears in multiple areas, rather than in a single missed invitation or a temporary difference in sexual frequency. It may involve attraction, emotional distance, health, changing preferences or circumstances neither of you has discussed. The quiz cannot distinguish those explanations reliably. Your partner's own perspective and willingness to address the difference are necessary for greater clarity.",
+    "watch": "Pay attention to whether your partner is willing to discuss what has changed and whether both of you can acknowledge each other's needs. Repeatedly promising that things will improve is different from openly discussing what each person actually wants. A respectful refusal or a difference in desire is not mistreatment; coercion or humiliation is a separate concern.",
+    "steps": [
+      "Write down two specific changes you have observed, without assigning a motive.",
+      "Ask directly how your partner experiences attraction and closeness now, if it is safe to do so.",
+      "Consider what you need to feel connected and whether you can both agree on a realistic next step. If needs remain incompatible, qualified relationship support may help you clarify your options."
+    ],
+    "script": "“I've noticed several changes in how we connect, and I've been feeling uncertain about whether you still feel drawn to me. I don't want to pressure you or assume the answer. Can we talk honestly about what has changed for each of us?”",
+    "takeaway": "The change you describe is meaningful, but it is not a verdict about your worth or proof that your partner no longer desires you. Seek clarity about the actual pattern instead of blaming yourself."
+  },
+  "mixed": {
+    "title": "Possibly — your partner's signs of attraction are mixed",
+    "sub": "Your answers do not point consistently toward either ongoing attraction or a sustained decline. Some forms of connection remain visible, while other observations leave you unsure. It would be premature to conclude either yes or no.",
+    "intro": "Mixed signals can be difficult because a reassuring moment may be followed by another moment of distance. You may feel tempted to decide which one represents the real relationship. In practice, someone can enjoy shared time while expressing less romantic interest, or communicate affection while wanting less physical contact. Different dimensions of closeness do not always move together.",
+    "meaning": "The pattern in your answers deserves to be separated into specific questions. Is your concern mostly about initiative, expressions of desire, responsiveness or the ability to talk? The answer may be different in each area. A partner's words and behavior may also need clarification, especially if you are interpreting them through different expectations about affection.",
+    "watch": "Resist the urge to run experiments on your partner, withdraw affection to see whether they chase you, or monitor their devices. Those actions cannot reliably establish attraction. Identify the difference that affects you most, and see whether an honest conversation can make it clearer.",
+    "steps": [
+      "Identify one reassuring behavior and one behavior that leaves you uncertain.",
+      "Discuss the difference using specific examples instead of a general accusation.",
+      "Ask what forms of affection and intimacy each of you wants, and decide whether a mutually acceptable change is possible."
+    ],
+    "script": "“There are moments when I feel very close to you and other moments when I'm unsure where we stand. I'd like to understand the difference rather than keep guessing. How do you experience our connection lately?”",
+    "takeaway": "There are meaningful observations on both sides. Your next useful answer comes from clarifying the specific mismatch, not from forcing a yes-or-no conclusion from incomplete evidence."
+  },
+  "unclear": {
+    "title": "Uncertain — there is not enough evidence to tell if your partner is still attracted to you",
+    "sub": "Your answers contain too many unknowns, or too little information across key areas, to support a reliable interpretation. This does not mean attraction is absent. It means the available observations cannot distinguish continuing interest from a change.",
+    "intro": "You may be unsure because your relationship is new, you spend limited time together, your partner expresses interest in unfamiliar ways, or you have not discussed this concern directly. Some situations may simply not apply to your relationship. Whatever the reason, choosing an uncertain answer is more informative than guessing.",
+    "meaning": "The quiz deliberately excludes unknown answers instead of treating them as negative signs. Otherwise, a person who has not had a particular conversation or does not recognize a particular expression of affection might receive an unfairly alarming result. A lack of information is not the same as a lack of desire.",
+    "watch": "You do not need to collect evidence by checking messages, watching your partner's movements or repeatedly testing their reactions. If you feel safe and have an established connection, a direct discussion about how you each experience closeness may provide better information than another quiz. If the relationship is new, allow yourself time without assuming a future outcome.",
+    "steps": [
+      "Identify which areas were difficult to answer and whether the situations actually apply to you.",
+      "If appropriate and safe, ask your partner which kinds of closeness they enjoy and how they usually express interest.",
+      "Give yourself permission to remain uncertain until you have enough direct information. You do not need an immediate verdict."
+    ],
+    "script": "“I'd like to understand you better. What makes you feel close to someone, and how do you usually express attraction or affection?”",
+    "takeaway": "The result is inconclusive, not negative. Your answers protect you from drawing a strong conclusion from situations you cannot yet interpret."
+  },
+  "safety": {
+    "title": "Attraction is not the most important question right now — your safety comes first",
+    "sub": "At least one answer describes pressure, fear, retaliation or humiliation. That concern takes priority over deciding whether your partner is attracted to you. Attraction cannot make coercion acceptable.",
+    "intro": "When closeness feels tied to consequences for saying no or expressing a concern, it may be difficult to separate wanting affection from wanting to avoid a negative reaction. You do not have to demonstrate desire, accept unwanted contact or provide reassurance to deserve respectful treatment.",
+    "meaning": "Your reported experience is important independently of any other answer. Even if your partner often expresses interest, those behaviors cannot cancel out threats, coercion or humiliation. This quiz does not diagnose your relationship or tell you what decision to make; it identifies a reported concern that deserves attention on its own.",
+    "watch": "Do not use the result to confront someone if doing so could put you at risk. Consider speaking privately with a trusted person or a specialist who can help you explore your options safely. If you believe your device is monitored, use a safer device or setting where possible.",
+    "steps": [
+      "Prioritize your immediate safety and your freedom to decline contact.",
+      "Seek trusted, independent support in a setting that feels safe.",
+      "If you are in immediate danger, contact local emergency services when it is safe to do so."
+    ],
+    "script": "You are not required to discuss this result with your partner. If a conversation might lead to retaliation, consider speaking privately with someone you trust instead.",
+    "takeaway": "Your safety and autonomy are more important than getting reassurance about attraction. You deserve relationships in which your choices and boundaries are respected."
+  }
 };
 function valid(a){return Array.isArray(a)&&a.length===questions.length&&a.every((n,i)=>Number.isInteger(n)&&n>=0&&n<questions[i].options.length);}
 function calculate(a){
@@ -66,7 +144,12 @@ else if(lowCore>=2&&pattern.mean!==null&&pattern.mean<1.5)key="distance";
 else if(highCore>=2&&lowCore===0&&pattern.mean!==null&&pattern.mean>=2&&dialogue.mean!==null&&dialogue.mean>=1.5)key="present";
 const attention=dims.slice().sort((a,b)=>(a.mean??-1)-(b.mean??-1));const priority=key==="safety"?[]:attention.slice(0,3);
 const examples=key==="safety"?safety:evidence.filter(x=>x.choice.value!==null).sort((a,b)=>a.choice.value-b.choice.value||a.index-b.index).slice(0,3);
-return{key,profile:profiles[key],dims,known,safety,context,examples,priority};
+const supportive=evidence.filter(x=>x.choice.value===3&&["initiative","expression","response"].includes(x.dimension));
+const concerns=evidence.filter(x=>x.choice.value!==null&&x.choice.value<=1&&!x.choice.flag);
+const uncertain=evidence.filter(x=>x.choice.value===null);
+const detail=(d)=>{if(d.mean===null)return "You supplied fewer than two observations in this area, so it remains unresolved.";if(d.mean>=2.5)return "Your answers describe relatively consistent behaviors in this area.";if(d.mean>=1.5)return "Your answers describe variable behaviors in this area; some situations are clearer than others.";return "You report relatively few of the behaviors described in this area. This is worth clarifying, but it does not establish a motive.";};
+const distinct=(items,n)=>{const seen=new Set(),out=[];for(const x of items){if(seen.has(x.dimension))continue;seen.add(x.dimension);out.push(x);if(out.length===n)break;}return out;};
+return{key,profile:profiles[key],dims:dims.map(d=>({...d,interpretation:detail(d)})),known,safety,context,examples,priority,supportive:distinct(supportive,3),concerns:distinct(concerns,3),uncertain:distinct(uncertain,3)};
 }
 return{dimensions,questions,profiles,valid,calculate};
 });
