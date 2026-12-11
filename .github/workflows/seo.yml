@@ -285,6 +285,9 @@ jobs:
       - name: Test move-in readiness scoring and profiles
         run: node --test scripts/test_move_in_readiness.mjs
 
+      - name: Test parasocial relationship profiles and complete inline result flows
+        run: node --test scripts/test_parasocial_reflection.mjs
+
       - name: Test partner attraction observation model and safety override
         run: node --test scripts/test_partner_attraction.mjs
 

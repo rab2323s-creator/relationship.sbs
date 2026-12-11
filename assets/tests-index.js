@@ -1,6 +1,16 @@
 /* tests-index.js — lightweight home index */
 window.TEST_INDEX = [
 {
+  "id": "parasocial_relationship_reflection",
+  "slug": "parasocial-relationship-quiz",
+  "title": "Am I in a Parasocial Relationship? Free 16-Question Quiz",
+  "blurb": "16 private questions about a one-sided media bond, imagined closeness, expectations of reciprocity, emotional reliance and daily life impact. Six detailed personal reports.",
+  "time": "4 min",
+  "guide": "/blog/limerence-explained/",
+  "intent": "quiz"
+},
+
+{
   "id": "partner_attraction_reflection",
   "slug": "is-my-partner-still-attracted-to-me",
   "title": "Is My Partner Still Attracted to Me? Free 15-Question Quiz",
