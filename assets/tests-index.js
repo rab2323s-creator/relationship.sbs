@@ -630,8 +630,8 @@ window.TEST_INDEX = [
    {
     "id": "relationship_anxiety",
     "slug": "relationship-anxiety",
-    "title": "Relationship Anxiety Test: Anxiety or Intuition?",
-    "blurb": "12 scenarios exploring reassurance-seeking, overthinking, hypervigilance, fear of abandonment, and concrete concern signals.",
+    "title": "Relationship Anxiety Test (Free 12-Question Quiz)",
+    "blurb": "12 original questions exploring fear of abandonment, reassurance-seeking, relationship worry and everyday impact.",
     "time": "2–3 min",
     "guide": "/blog/anxious-attachment-signs/",
     "intent": "quiz"
