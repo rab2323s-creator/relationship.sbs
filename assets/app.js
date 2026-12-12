@@ -150,6 +150,7 @@
   }
 
   function confidenceFromTotals(test, totals){
+    if (test.id === "relationship_anxiety" && test.scoringVersion === 2) return {label:"Self-report",note:"Educational reflection points, not clinical confidence or a diagnosis."};
     // Light-weight consistency signal.
     // Some questions add `inconsistency` points when answers conflict.
     // We use it only to downgrade confidence.
@@ -304,6 +305,13 @@
     }else if (test.id === "conflict"){
       const x = conflictCore(totals); core = x.core; top2 = x.top2;
       extras = {top2};
+    }else if (test.id === "relationship_anxiety" && test.scoringVersion === 2){
+      const dimensions = Object.fromEntries(["abandonment","reassurance","worry","impact"].map(k=>[k,Math.max(0,Math.min(9,totals[k]||0))]));
+      const score = Object.values(dimensions).reduce((a,b)=>a+b,0);
+      core = score <= 8 ? "low_worry" : score <= 17 ? "situational_worry" : score <= 26 ? "recurring_anxiety" : "high_anxiety_impact";
+      const max = Math.max(...Object.values(dimensions));
+      top2 = max === 0 ? [] : Object.keys(dimensions).filter(k=>dimensions[k]===max);
+      extras = {version:2, anxietyScore:score, maxScore:36, dimensions, leadingDimensions:top2};
     }else if (test.id === "fear_intimacy"){
       const fear = totals.fear || 0;
       if (fear <= 10) core = "open_to_closeness";
@@ -702,6 +710,17 @@
       </div>` : "";
 
     const extraHtml = (() => {
+      if (test.id === "relationship_anxiety" && test.scoringVersion === 2){
+        const ex = profile.extras || {};
+        const labels = {abandonment:"Fear of abandonment",reassurance:"Reassurance seeking",worry:"Relationship worry",impact:"Everyday impact"};
+        const valid = ex.version === 2 && Number.isFinite(ex.anxietyScore) && ex.dimensions && Object.keys(labels).every(k=>Number.isFinite(ex.dimensions[k]));
+        if (!valid) return '<p class="small muted">This is a general or earlier result preview. Retake the current quiz for the four-dimension reflection.</p>';
+        const bounded = (v,m)=>Math.max(0,Math.min(m,Math.round(v)));
+        const dims = Object.keys(labels).map(k=>[k,bounded(ex.dimensions[k],9)]);
+        const highest = Math.max(...dims.map(x=>x[1]));
+        const leads = highest ? dims.filter(x=>x[1]===highest).map(x=>labels[x[0]]).join(" / ") : "No leading concern in these answers";
+        return `<section style="margin:14px 0"><h3>Your relationship anxiety reflection</h3><p><strong>${bounded(ex.anxietyScore,36)} / 36 reflection points</strong> — not a clinical score.</p><div class="grid2">${dims.map(([k,v])=>`<div class="mini"><h4 style="margin:0 0 6px">${labels[k]}</h4><progress value="${v}" max="9" aria-label="${labels[k]}" style="width:100%"></progress><p class="small muted">${v} / 9 points</p></div>`).join("")}</div><p><strong>Most endorsed area:</strong> ${leads}</p><p class="small muted">These are original self-reflection points, not percentages of a disorder. A low result cannot establish relationship safety. If anxiety interferes with everyday life, consider qualified support.</p></section>`;
+      }
       if (test.id === "love_language"){
         const ex = profile.extras || {};
         const nice = (k)=>({
