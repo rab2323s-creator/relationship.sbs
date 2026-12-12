@@ -1,365 +1,362 @@
-/* relationship-anxiety.js — single test definition (new mode) */
+/* Original educational relationship anxiety reflection, v2. Legacy result keys retained for shared links. */
 window.TEST = {
   "id": "relationship_anxiety",
   "slug": "relationship-anxiety",
-  "title": "Relationship Anxiety Test: Anxiety or Intuition?",
-  "blurb": "12 psychologically sharp scenarios that reveal your relationship anxiety pattern—reassurance loops, hypervigilant overthinking, grounded clarity, or a real intuition signal—plus scripts and next steps.",
+  "scoringVersion": 2,
+  "title": "Relationship Anxiety Test (Free 12-Question Quiz)",
+  "blurb": "Explore fear of abandonment, reassurance-seeking, relationship worry and everyday impact in 12 original questions.",
   "time": "2–3 min",
   "intent": "quiz",
   "keywords": [
     "relationship anxiety test",
-    "relationship anxiety",
-    "anxious in relationship",
-    "is it intuition or anxiety",
-    "why am i anxious in my relationship",
-    "reassurance seeking",
-    "overthinking relationship"
+    "relationship anxiety quiz",
+    "do i have relationship anxiety quiz"
   ],
   "questions": [
     {
-      "text": "They reply shorter than usual. Your first internal reaction is…",
+      "text": "When your partner needs time alone, how often do you worry they are losing interest?",
       "options": [
         {
-          "label": "I assume there’s a normal reason and stay steady.",
+          "label": "Rarely or never",
           "score": {
-            "grounded_clear": 2
+            "abandonment": 0
           }
         },
         {
-          "label": "I feel a sting and want a quick “we’re good” message.",
+          "label": "Sometimes",
           "score": {
-            "reassurance_loop": 2
+            "abandonment": 1
           }
         },
         {
-          "label": "My mind scans for hidden meaning in tone and timing.",
+          "label": "Often",
           "score": {
-            "hypervigilant_overthinking": 2
+            "abandonment": 2
           }
         },
         {
-          "label": "Something feels specifically off based on a clear pattern I’ve noticed.",
+          "label": "Almost always",
           "score": {
-            "intuition_signal": 2
+            "abandonment": 3
           }
         }
       ]
     },
     {
-      "text": "You see “seen” but no reply. What happens next?",
+      "text": "How often do you ask whether your partner still cares, even after they have answered?",
       "options": [
         {
-          "label": "I wait and continue my day without spiraling.",
+          "label": "Rarely or never",
           "score": {
-            "grounded_clear": 2
+            "reassurance": 0
           }
         },
         {
-          "label": "I feel uneasy and want reassurance soon.",
+          "label": "Sometimes",
           "score": {
-            "reassurance_loop": 2
+            "reassurance": 1
           }
         },
         {
-          "label": "I check repeatedly and replay the chat in my head.",
+          "label": "Often",
           "score": {
-            "hypervigilant_overthinking": 2
+            "reassurance": 2
           }
         },
         {
-          "label": "I calmly note the behavior and address it later if it repeats.",
+          "label": "Almost always",
           "score": {
-            "intuition_signal": 2
+            "reassurance": 3
           }
         }
       ]
     },
     {
-      "text": "After a small conflict, your nervous system usually…",
+      "text": "How often do you replay ordinary conversations to look for signs that something is wrong?",
       "options": [
         {
-          "label": "Shakes a bit, then returns to baseline with repair.",
+          "label": "Rarely or never",
           "score": {
-            "grounded_clear": 2
+            "worry": 0
           }
         },
         {
-          "label": "Won’t settle until I feel clearly reassured.",
+          "label": "Sometimes",
           "score": {
-            "reassurance_loop": 2
+            "worry": 1
           }
         },
         {
-          "label": "Runs loops: what they meant, what I should’ve said.",
+          "label": "Often",
           "score": {
-            "hypervigilant_overthinking": 2
+            "worry": 2
           }
         },
         {
-          "label": "Feels firm: the issue is concrete and needs a boundary.",
+          "label": "Almost always",
           "score": {
-            "intuition_signal": 2
+            "worry": 3
           }
         }
       ]
     },
     {
-      "text": "When you ask “Are we okay?”, the outcome is usually…",
+      "text": "How often does relationship worry make it difficult to concentrate on work, study or everyday tasks?",
       "options": [
         {
-          "label": "We clarify and reconnect without drama.",
+          "label": "Rarely or never",
           "score": {
-            "grounded_clear": 2
+            "impact": 0
           }
         },
         {
-          "label": "It helps briefly, then doubt returns later.",
+          "label": "Sometimes",
           "score": {
-            "reassurance_loop": 2
+            "impact": 1
           }
         },
         {
-          "label": "I keep analyzing their answer for subtext.",
+          "label": "Often",
           "score": {
-            "hypervigilant_overthinking": 2
+            "impact": 2
           }
         },
         {
-          "label": "Even reassurance doesn’t fix it because the pattern is behavior-based.",
+          "label": "Almost always",
           "score": {
-            "intuition_signal": 2
+            "impact": 3
           }
         }
       ]
     },
     {
-      "text": "If your partner says “I need space,” your first thought is…",
+      "text": "When a minor disagreement remains unresolved, how often do you fear the relationship will end?",
       "options": [
         {
-          "label": "Okay—space can be healthy. We’ll reconnect.",
+          "label": "Rarely or never",
           "score": {
-            "grounded_clear": 2
+            "abandonment": 0
           }
         },
         {
-          "label": "I get anxious and want a clear timeline or plan.",
+          "label": "Sometimes",
           "score": {
-            "reassurance_loop": 2
+            "abandonment": 1
           }
         },
         {
-          "label": "I start tracking every sign to see if they’re pulling away.",
+          "label": "Often",
           "score": {
-            "hypervigilant_overthinking": 2
+            "abandonment": 2
           }
         },
         {
-          "label": "I’m okay with space, but I’ll address it if it becomes a consistent distance pattern.",
+          "label": "Almost always",
           "score": {
-            "intuition_signal": 2
+            "abandonment": 3
           }
         }
       ]
     },
     {
-      "text": "When they post online but haven’t replied to you, you feel…",
+      "text": "How often does reassurance bring only brief relief before you feel the need to check again?",
       "options": [
         {
-          "label": "Neutral. Posting isn’t the same as being available.",
+          "label": "Rarely or never",
           "score": {
-            "grounded_clear": 2
+            "reassurance": 0
           }
         },
         {
-          "label": "A spike of worry and a need to feel prioritized.",
+          "label": "Sometimes",
           "score": {
-            "reassurance_loop": 2
+            "reassurance": 1
           }
         },
         {
-          "label": "Triggered—I start building stories and checking more.",
+          "label": "Often",
           "score": {
-            "hypervigilant_overthinking": 2
+            "reassurance": 2
           }
         },
         {
-          "label": "Concerned only if it’s part of a repeated inconsistency.",
+          "label": "Almost always",
           "score": {
-            "intuition_signal": 2
+            "reassurance": 3
           }
         }
       ]
     },
     {
-      "text": "How do you handle ambiguity (late replies, vague tone)?",
+      "text": "How often do you imagine negative relationship outcomes when there is little information available?",
       "options": [
         {
-          "label": "I tolerate it and ask once if needed.",
+          "label": "Rarely or never",
           "score": {
-            "grounded_clear": 2
+            "worry": 0
           }
         },
         {
-          "label": "I struggle until I get a clear reassurance cue.",
+          "label": "Sometimes",
           "score": {
-            "reassurance_loop": 2
+            "worry": 1
           }
         },
         {
-          "label": "I try to solve it by thinking harder and checking more.",
+          "label": "Often",
           "score": {
-            "hypervigilant_overthinking": 2
+            "worry": 2
           }
         },
         {
-          "label": "I focus on facts: does their overall behavior match their words?",
+          "label": "Almost always",
           "score": {
-            "intuition_signal": 2
+            "worry": 3
           }
         }
       ]
     },
     {
-      "text": "Which sentence is closest to your inner voice?",
+      "text": "How often does relationship worry interfere with sleep or your ability to enjoy time for yourself?",
       "options": [
         {
-          "label": "“We can talk about this. We’ll be okay.”",
+          "label": "Rarely or never",
           "score": {
-            "grounded_clear": 2
+            "impact": 0
           }
         },
         {
-          "label": "“If I’m reassured the right way, I’ll relax.”",
+          "label": "Sometimes",
           "score": {
-            "reassurance_loop": 2
+            "impact": 1
           }
         },
         {
-          "label": "“I need to detect shifts early so I don’t get hurt.”",
+          "label": "Often",
           "score": {
-            "hypervigilant_overthinking": 2
+            "impact": 2
           }
         },
         {
-          "label": "“This isn’t vague fear—this is one repeating issue.”",
+          "label": "Almost always",
           "score": {
-            "intuition_signal": 2
+            "impact": 3
           }
         }
       ]
     },
     {
-      "text": "When you receive affection, you usually…",
+      "text": "How often do you hold back ordinary needs because you fear being rejected or left?",
       "options": [
         {
-          "label": "Accept it and enjoy it without over-checking.",
+          "label": "Rarely or never",
           "score": {
-            "grounded_clear": 2
+            "abandonment": 0
           }
         },
         {
-          "label": "Feel relief—like you can finally breathe.",
+          "label": "Sometimes",
           "score": {
-            "reassurance_loop": 2
+            "abandonment": 1
           }
         },
         {
-          "label": "Wonder how long it will last and look for the ‘drop’.",
+          "label": "Often",
           "score": {
-            "hypervigilant_overthinking": 2
+            "abandonment": 2
           }
         },
         {
-          "label": "Feel good, but still need consistency in a specific area.",
+          "label": "Almost always",
           "score": {
-            "intuition_signal": 2
+            "abandonment": 3
           }
         }
       ]
     },
     {
-      "text": "Your relationship impacts your self-trust by…",
+      "text": "How often do you feel an urge to check messages or ask for confirmation of affection repeatedly?",
       "options": [
         {
-          "label": "Strengthening it. I feel more like myself.",
+          "label": "Rarely or never",
           "score": {
-            "grounded_clear": 2
+            "reassurance": 0
           }
         },
         {
-          "label": "Making it fluctuate with connection and reassurance.",
+          "label": "Sometimes",
           "score": {
-            "reassurance_loop": 2
+            "reassurance": 1
           }
         },
         {
-          "label": "Eroding it—I doubt my judgment and replay everything.",
+          "label": "Often",
           "score": {
-            "hypervigilant_overthinking": 2
+            "reassurance": 2
           }
         },
         {
-          "label": "Keeping it intact—my concern is about repeated behavior, not my worth.",
+          "label": "Almost always",
           "score": {
-            "intuition_signal": 2
+            "reassurance": 3
           }
         }
       ]
     },
     {
-      "text": "When you feel insecure, you’re most likely to…",
+      "text": "How often is it difficult to let an unanswered relationship question remain unresolved for a while?",
       "options": [
         {
-          "label": "Make one clear request, then give it time.",
+          "label": "Rarely or never",
           "score": {
-            "grounded_clear": 2
+            "worry": 0
           }
         },
         {
-          "label": "Seek reassurance quickly to calm the anxiety.",
+          "label": "Sometimes",
           "score": {
-            "reassurance_loop": 2
+            "worry": 1
           }
         },
         {
-          "label": "Overthink, check, and ask indirectly to avoid rejection.",
+          "label": "Often",
           "score": {
-            "hypervigilant_overthinking": 2
+            "worry": 2
           }
         },
         {
-          "label": "Name the pattern and set a boundary or timeline.",
+          "label": "Almost always",
           "score": {
-            "intuition_signal": 2
+            "worry": 3
           }
         }
       ]
     },
     {
-      "text": "Imagine 30 days with the relationship staying exactly the same. You feel…",
+      "text": "How often does relationship worry make it difficult to stay present with friends, hobbies or other responsibilities?",
       "options": [
         {
-          "label": "Mostly okay. We can handle normal ups and downs.",
+          "label": "Rarely or never",
           "score": {
-            "grounded_clear": 2
+            "impact": 0
           }
         },
         {
-          "label": "Tired. I’d need more predictable reassurance/connection.",
+          "label": "Sometimes",
           "score": {
-            "reassurance_loop": 2
+            "impact": 1
           }
         },
         {
-          "label": "Drained. My mind would keep looping and scanning.",
+          "label": "Often",
           "score": {
-            "hypervigilant_overthinking": 2
+            "impact": 2
           }
         },
         {
-          "label": "Clear: I’d need one measurable change to feel safe (consistency, follow-through).",
+          "label": "Almost always",
           "score": {
-            "intuition_signal": 2
+            "impact": 3
           }
         }
       ]
@@ -367,7 +364,7 @@ window.TEST = {
   ],
   "results": {
     "grounded_clear": {
-      "title": "Grounded & Clear",
+      "title": "Earlier result: Grounded & Clear",
       "bullets": [
         "You can feel uncertainty without turning it into a crisis.",
         "You ask for clarity directly, without pressure or testing.",
@@ -394,7 +391,7 @@ window.TEST = {
       ]
     },
     "reassurance_loop": {
-      "title": "Reassurance Loop",
+      "title": "Earlier result: Reassurance Loop",
       "bullets": [
         "Your system calms through closeness—then re-triggers quickly.",
         "You may feel okay only when you feel chosen right now.",
@@ -421,7 +418,7 @@ window.TEST = {
       ]
     },
     "hypervigilant_overthinking": {
-      "title": "Hypervigilant Overthinking",
+      "title": "Earlier result: Hypervigilant Overthinking",
       "bullets": [
         "Your brain runs threat-detection: scanning for shifts and subtext.",
         "You try to reach certainty through analysis—then it keeps going.",
@@ -448,49 +445,116 @@ window.TEST = {
       ]
     },
     "intuition_signal": {
-      "title": "Intuition Signal",
+      "title": "Earlier result: Specific relationship concerns",
       "bullets": [
-        "Your discomfort is linked to a concrete repeating pattern.",
-        "You’re not anxious about everything—your concern is specific.",
-        "You need boundaries and follow-through, not endless reassurance."
+        "Your previous answers emphasized reported concerns.",
+        "A quiz cannot establish that intuition is accurate."
       ],
       "what_it_looks_like": [
-        "Clear triggers: broken agreements, inconsistency, lack of follow-through.",
-        "You feel calmer when you act (request + boundary).",
-        "You trust yourself, but you need evidence of consistency."
+        "You may have noticed inconsistency."
       ],
       "blindspots": [
-        "Second‑guessing yourself because you fear being “too sensitive”.",
-        "Staying too long hoping behavior changes without action."
+        "Anxiety and actual concerns can coexist."
       ],
       "scripts": [
-        "“This is a pattern, not a mood. I need it to change.”",
-        "“I’m open to talking, but I need actions: consistency and follow‑through.”",
-        "“If this repeats, I will step back. I’m protecting my peace.”"
+        "I'd like to clarify this specific issue, if safe."
       ],
       "next_steps": [
-        "Name the pattern in one sentence + request one measurable change.",
-        "Set a timeline (2–4 weeks) and observe behavior.",
-        "If disrespect or intimidation is present, prioritize support and distance."
+        "Consider concrete behavior and confidential support."
+      ]
+    },
+    "low_worry": {
+      "title": "Lower relationship worry",
+      "bullets": [
+        "Your answers indicate fewer recurring worries across these four areas.",
+        "This is a reflection on recent experiences, not proof of relationship health."
+      ],
+      "what_it_looks_like": [
+        "Uncertainty is often manageable.",
+        "You can usually return to everyday activities."
+      ],
+      "blindspots": [
+        "A low score cannot rule out harm or distress.",
+        "Patterns can change with circumstances."
+      ],
+      "scripts": [
+        "Can we clarify our plans?",
+        "I'd like to talk about what matters to us."
+      ],
+      "next_steps": [
+        "Maintain supportive routines and independent interests.",
+        "Take concrete concerns seriously, regardless of score."
+      ]
+    },
+    "situational_worry": {
+      "title": "Relationship worry in certain situations",
+      "bullets": [
+        "Some situations appear to trigger worry more than others.",
+        "Notice which area received the most points."
+      ],
+      "what_it_looks_like": [
+        "Distance or disagreements may bring temporary worry.",
+        "Reassurance may help for a while."
+      ],
+      "blindspots": [
+        "A difficult moment does not define the entire relationship.",
+        "Do not dismiss actual inconsistency as anxiety."
+      ],
+      "scripts": [
+        "I'm feeling uncertain about our plans; can we clarify them?",
+        "I'd like time to settle before we talk."
+      ],
+      "next_steps": [
+        "Notice the context and duration of worry.",
+        "If safe, make one specific request rather than repeatedly checking."
+      ]
+    },
+    "recurring_anxiety": {
+      "title": "Recurring relationship anxiety patterns",
+      "bullets": [
+        "Your answers suggest frequent relationship-related worries or repeated checking.",
+        "Several areas may be contributing at the same time."
+      ],
+      "what_it_looks_like": [
+        "It can be difficult to leave uncertainty unresolved.",
+        "Worry may take attention away from other activities."
+      ],
+      "blindspots": [
+        "The quiz cannot identify the cause of your worry.",
+        "Anxiety and genuine relationship concerns can coexist."
+      ],
+      "scripts": [
+        "I notice I'm repeating the same question; I'd like to pause.",
+        "Can we discuss this specific concern when we both have time?"
+      ],
+      "next_steps": [
+        "Try separating observed facts from feared outcomes.",
+        "Consider qualified support if worry persists or causes distress."
+      ]
+    },
+    "high_anxiety_impact": {
+      "title": "Frequent worry across multiple areas",
+      "bullets": [
+        "Your responses endorse many of the experiences in this questionnaire.",
+        "A high reflection score is not a diagnosis or a clinical severity rating."
+      ],
+      "what_it_looks_like": [
+        "Worry or reassurance seeking may be hard to interrupt.",
+        "Everyday activities may receive less attention."
+      ],
+      "blindspots": [
+        "Do not assume the problem is entirely within you.",
+        "Threats, coercion or disrespect matter independently of anxiety."
+      ],
+      "scripts": [
+        "I'd like support with how much worry is affecting me.",
+        "I need time to consider what feels safe and sustainable."
+      ],
+      "next_steps": [
+        "Consider speaking privately with a qualified mental-health professional.",
+        "If there is intimidation or coercion, seek confidential safety support rather than confrontation."
       ]
     }
   },
-  "faq": [
-    {
-      "q": "What is relationship anxiety?",
-      "a": "Relationship anxiety is persistent worry about being rejected, left, or not enough—often triggered by ambiguity or inconsistency."
-    },
-    {
-      "q": "Is it anxiety or intuition?",
-      "a": "Anxiety is usually vague and catastrophic. Intuition tends to be tied to a specific repeating pattern or boundary issue."
-    },
-    {
-      "q": "Can reassurance make anxiety worse?",
-      "a": "If reassurance becomes the only way you calm down, it can reinforce the loop: short relief followed by stronger doubt."
-    },
-    {
-      "q": "Is this a diagnosis?",
-      "a": "No. This is an reflection tool based on patterns and nervous-system responses."
-    }
-  ]
+  "faq": []
 };
