@@ -1644,13 +1644,14 @@ window.BLOG_POSTS = [
   },
   {
     slug: "what-is-attachment-style",
-    title: "What Is Attachment Style? (A Simple Guide)",
-    excerpt: "Attachment styles shape how we connect, react, and bond in relationships. Here’s the simplest explanation and why it matters.",
+    title: "What Is Attachment Style? The 4 Types Explained",
+    excerpt: "What are the 4 attachment styles? Learn their signs, causes and real-life examples, how they affect relationships, and whether your attachment style can change.",
     date: "2026-01-29",
-    readingMinutes: 6,
+    updatedDate: "2026-12-12",
+    readingMinutes: 12,
     tags: ["Attachment", "Relationships"],
     category: "Attachment",
-    cover: "/assets/img/blog/default.webp",
+    cover: "/assets/og/4-attachment-styles-in-relationships.webp",
     featured: true
   },
   {
