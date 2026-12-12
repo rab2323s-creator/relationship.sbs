@@ -3418,8 +3418,8 @@ window.TESTS = [
   {
       "id": "toxic_relationship",
       "slug": "toxic-relationship",
-      "title": "Toxic Relationship Test: Am I in a Toxic Relationship?",
-      "blurb": "12 high-impact questions that flag gaslighting, control, and emotional manipulation — with clear next steps.",
+      "title": "Toxic Relationship Quiz: Am I in a Toxic Relationship? (Free)",
+      "blurb": "Free 12-question toxic relationship test: explore manipulation, control and emotional safety with personalized results.",
       "time": "2–3 min",
       "intent": "quiz",
       "keywords": [
