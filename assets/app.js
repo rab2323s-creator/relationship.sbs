@@ -1162,7 +1162,7 @@
     const root = $("#quizRoot");
     const hasPageH1 = Array.from(document.querySelectorAll("h1")).some(el => !root.contains(el));
     const headingTag = hasPageH1 ? "h2" : "h1";
-    const editorialLanding = test.slug === "emotional-intimacy" && !root.dataset.core;
+    const editorialLanding = !root.dataset.core && (test.slug === "emotional-intimacy" || root.dataset.editorialLanding === "true");
     root.innerHTML = `
       ${(test.compactShell || editorialLanding) ? "" : `
       <section class="card" id="quizCard">
