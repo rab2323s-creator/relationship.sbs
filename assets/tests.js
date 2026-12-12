@@ -2275,8 +2275,8 @@ window.TESTS = [
   {
     "id": "conflict",
     "slug": "conflict-style",
-    "title": "Conflict Style Test: How Do You Handle Arguments?",
-    "blurb": "How you fight, repair, and what you do when your nervous system is activated.",
+    "title": "Conflict Style Test: Discover Your Conflict Style",
+    "blurb": "Free 18-question quiz: explore your five conflict styles, leading tendencies and practical repair phrases.",
     "time": "3–4 min",
     "intent": "quiz",
     "keywords": [
