@@ -223,7 +223,6 @@ window.BLOG_HUB_COVERS = {
   "fair-fighting-rules": "/assets/og/relationship-tests-tools-guides.webp",
   "retroactive-jealousy": "/assets/og/relationship-tests-tools-guides.webp",
   "no-contact-after-breakup": "/assets/og/relationship-tests-tools-guides.webp",
-  "red-flags-dating-apps": "/assets/og/relationship-tests-tools-guides.webp",
   "trust-building-actions": "/assets/og/relationship-tests-tools-guides.webp",
   "boundaries-vs-control": "/assets/og/relationship-tests-tools-guides.webp"
 };

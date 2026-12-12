@@ -1842,7 +1842,7 @@ featured: true
     readingMinutes: 12,
     tags: ["Dating Apps", "Dating"],
     category: "Dating",
-    cover: "/assets/img/blog/default.webp",
+    cover: "/assets/og/dating-app-red-flags.webp",
     featured: false
   },
   {
