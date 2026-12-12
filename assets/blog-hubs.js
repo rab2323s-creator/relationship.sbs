@@ -215,7 +215,6 @@ window.BLOG_HUBS = [
   }
 ];
 window.BLOG_HUB_COVERS = {
-  "what-is-attachment-style": "/assets/og/relationship-tests-tools-guides.webp",
   "red-flags-vs-boundaries": "/assets/og/relationship-tests-tools-guides.webp",
   "healthy-boundaries-script": "/assets/og/relationship-tests-tools-guides.webp",
   "stop-overthinking-texts": "/assets/og/relationship-tests-tools-guides.webp",
