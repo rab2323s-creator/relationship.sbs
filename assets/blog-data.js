@@ -3,6 +3,18 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "soft-auditing-in-dating",
+  title: "What Is Soft Auditing in Dating? Meaning, 10 Examples & Red Flags",
+  excerpt: "What is soft auditing in dating? Explore Tinder’s 2027 trend, 10 real-life examples, red flags and a free checker to tell observation from manipulation.",
+  date: "2026-12-13",
+  readingMinutes: 21,
+  tags: ["Soft Auditing","Dating Trends","Dating Red Flags","Relationship Trust","Healthy Boundaries"],
+  category: "Dating & Relationships",
+  cover: "/assets/images/blog/soft-auditing-in-dating/the-table-by-the-window.svg",
+  featured: true
+},
+
+{
   slug: "relationship-escalator",
   title: "What Is the Relationship Escalator? Meaning, Stages & Examples",
   excerpt: "What is the relationship escalator? Explore its stages, 8 real-life examples, and how to build commitment without pressure to move in, marry or have children.",
