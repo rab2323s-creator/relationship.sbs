@@ -176,6 +176,25 @@ try{
    const loverResult=await evaluate('('+loverQuizLayout.toString()+')()');
    assert.deepEqual(loverResult.bad,[],width+' lover quiz result layout '+JSON.stringify(loverResult));assert.ok(loverResult.overflow<=3,JSON.stringify(loverResult));assert.deepEqual(errors,[]);
    console.log('Love personality quiz Chromium',width,'all 15 questions, back, result and responsive bounds verified');
+   await visit('/blog/choremance-errand-dating/',width,mobile);
+   const errand=await evaluate(`(()=>{
+     const f=document.getElementById('errand-form'),r=document.getElementById('errand-result');
+     const ideas=[...document.querySelectorAll('[data-errand-idea]')],checks=[];
+     for(const m of ['20','45','90'])for(const b of ['0','10','25'])for(const s of ['public','trusted']){
+       f.elements.minutes.value=m;f.elements.budget.value=b;f.elements.stage.value=s;
+       f.requestSubmit();
+       const name=r.querySelector('h3')?.textContent;
+       const item=ideas.find(e=>e.querySelector('h4').textContent.endsWith(name||'NOT FOUND'));
+       checks.push(!!item&&!r.hidden&&+item.dataset.minutes<=+m&&+item.dataset.budget<=+b&&(s==='trusted'||item.dataset.stage==='public'));
+     }
+     f.reset();
+     const bounds=document.querySelector('.article-content').getBoundingClientRect();
+     const bad=[...f.querySelectorAll('select,button')].filter(e=>{const b=e.getBoundingClientRect();return b.right>bounds.right+3||b.left<bounds.left-3}).length;
+     return {count:ideas.length,faq:document.querySelectorAll('#faq .faq-item').length,checks,reset:r.hidden,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,bad,h1:document.querySelectorAll('h1').length,template:!!document.querySelector('.article-shell .article-layout .article-main .article-content')};
+   })()`);
+   assert.equal(errand.count,25);assert.equal(errand.faq,12);assert.ok(errand.checks.every(Boolean)&&errand.checks.length===18&&errand.reset,JSON.stringify(errand));
+   assert.ok(errand.overflow<=3&&errand.bad===0&&errand.h1===1&&errand.template,JSON.stringify(errand));assert.deepEqual(errors,[]);
+   console.log('Choremance article Chromium',width,'layout, 18 generator combinations and FAQ verified');
    await visit('/tests/attachment-style/',width,mobile);
    assert.equal(await evaluate('('+footerOrder.toString()+')()'),true,'attachment-style footer order');
    console.log('Topic polish Chromium',width,'8 hubs, static and dynamic blog cards, combined filters, quiz footer verified');

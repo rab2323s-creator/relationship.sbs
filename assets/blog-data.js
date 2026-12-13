@@ -3,6 +3,18 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "choremance-errand-dating",
+  title: "What Is Choremance? 25 Errand Date Ideas & the Practical Love Trend",
+  excerpt: "What is choremance in dating? Try 25 fun errand date ideas, from grocery shopping to IKEA, spot signs of compatibility, and find your perfect low-cost date.",
+  date: "2026-12-13",
+  readingMinutes: 26,
+  tags: ["Choremance Meaning","Errand Date Ideas","Choremancing in Dating","Grocery Shopping Date","Practical Love","Everyday Date Ideas"],
+  category: "Dating & Relationships",
+  cover: "/assets/images/blog/choremance-errand-dating/the-bag-of-oranges.svg",
+  featured: true
+},
+
+{
   slug: "soft-auditing-in-dating",
   title: "What Is Soft Auditing in Dating? Meaning, 10 Examples & Red Flags",
   excerpt: "What is soft auditing in dating? Explore Tinder’s 2027 trend, 10 real-life examples, red flags and a free checker to tell observation from manipulation.",
