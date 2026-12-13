@@ -116,6 +116,21 @@ try{
    if(location.search||q.value||cat.value||sort.value!=='newest'||document.querySelectorAll('#postsGrid article').length!==12)issues.push('clear');
    return issues;
  }
+ function articleLayout(){
+   const root=document.querySelector('.article-main'), content=root.querySelector('.article-content'), image=root.querySelector('.pd-hero'), form=root.querySelector('#audit-form');
+   const bounds=content.getBoundingClientRect();
+   const bad=[...root.querySelectorAll('.pd-ideas,.pd-idea,.pd-table,.pd-table table,.pd-jumps,.digital-related-grid,.digital-related-card,#audit-form,#audit-form select,#audit-form button,#audit-result,figure')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>bounds.right+3||r.left<bounds.left-3||e.scrollWidth>e.clientWidth+3)}).map(e=>[e.tagName,e.id,e.className]);
+   const overflow=document.documentElement.scrollWidth-document.documentElement.clientWidth;
+   return {bad,overflow,image: image.complete&&image.naturalWidth===1200,questions:form.querySelectorAll('select').length,faq:root.querySelectorAll('#faq details').length};
+ }
+ function articleInteract(){
+   const f=document.getElementById('audit-form'), r=document.getElementById('audit-result');
+   const run=(answers)=>{for(const [k,v] of Object.entries(answers))f.elements[k].value=v;f.requestSubmit();return !r.hidden&&r.querySelector('h3')?.textContent};
+   const good={intent:'real',truth:'yes',choice:'yes',evidence:'pattern',talk:'yes',safety:'no'};
+   const result=[run(good),run({...good,truth:'no'}),run({...good,evidence:'single'}),run({...good,safety:'yes'})];
+   f.reset();const faq=document.querySelector('#faq details');faq.querySelector('summary').click();
+   return {result,reset:r.hidden&&f.elements.intent.value==='',faq:faq.open};
+ }
  function footerOrder(){const f=document.querySelector('#siteFooter'),r=document.querySelector('.topic-related');return !!f&&!!r&&Boolean(r.compareDocumentPosition(f)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!document.getElementById('quizRoot')}
  for(const [width,mobile] of [[320,true],[768,false],[1440,false]]){
    for(const h of config){
@@ -129,6 +144,14 @@ try{
    const live=await evaluate('('+layout.toString()+')()');assert.equal(live.count,12);assert.deepEqual(live.issues,[]);
    const interactions=await evaluate('('+interact.toString()+')()');
    assert.deepEqual(interactions,[],width+' blog filter behavior');assert.deepEqual(errors,[]);
+   await visit('/blog/soft-auditing-in-dating/',width,mobile);
+   const auditLayout=await evaluate('('+articleLayout.toString()+')()');
+   assert.deepEqual(auditLayout.bad,[],width+' soft auditing elements overflow '+JSON.stringify(auditLayout));
+   assert.ok(auditLayout.overflow<=3,width+' soft auditing page overflow '+JSON.stringify(auditLayout));
+   assert.ok(auditLayout.image,'soft auditing image loaded');assert.equal(auditLayout.questions,6);assert.equal(auditLayout.faq,10);
+   const ai=await evaluate('('+articleInteract.toString()+')()');
+   assert.deepEqual(ai.result,['Observe and communicate','Stop the hidden test or pressure','Clarify what you actually know','Prioritize your safety']);assert.ok(ai.reset&&ai.faq);assert.deepEqual(errors,[]);
+   console.log('Soft auditing article Chromium',width,'layout, image, all four checker outcomes and FAQ verified');
    await visit('/tests/attachment-style/',width,mobile);
    assert.equal(await evaluate('('+footerOrder.toString()+')()'),true,'attachment-style footer order');
    console.log('Topic polish Chromium',width,'8 hubs, static and dynamic blog cards, combined filters, quiz footer verified');
