@@ -131,6 +131,22 @@ try{
    f.reset();const faq=document.querySelector('#faq details');faq.querySelector('summary').click();
    return {result,reset:r.hidden&&f.elements.intent.value==='',faq:faq.open};
  }
+ function loverQuizLayout(){
+   const main=document.querySelector('.lover-quiz-main'),root=document.getElementById('quizRoot'),bound=main.getBoundingClientRect();
+   const visible=e=>e&&e.getClientRects().length&&getComputedStyle(e).display!=='none';
+   const bad=[...main.querySelectorAll('.card,.grid2,.mini,#opts button,#compareInput,#resultCard .btn')].filter(e=>{if(!visible(e))return false;const b=e.getBoundingClientRect();return b.right>bound.right+3||b.left<bound.left-3||e.scrollWidth>e.clientWidth+3}).map(e=>[e.tagName,e.id,e.className]);
+   return {bad,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,duplicate:!!visible(root.querySelector('#quizCard')),h1:document.querySelectorAll('h1').length,options:root.querySelectorAll('#opts button').length};
+ }
+ function finishLoverQuiz(){
+   const q=document.getElementById('questionCard'),p=document.getElementById('progress'),back=document.getElementById('backBtn');
+   const click=()=>document.querySelector('#opts button').click();
+   const steps=[];if(!back.disabled)return {error:'Back enabled at question 1'};
+   click();if(p.textContent.trim()!=='2 / 15')return {error:'Question 2 missing'};
+   back.click();if(p.textContent.trim()!=='1 / 15')return {error:'Back did not return to first question'};
+   for(let i=0;i<15;i++){steps.push(p.textContent.trim());click();}
+   const r=document.getElementById('resultCard');
+   return {steps,result:r.querySelector('.resultTitle')?.textContent,hidden:q.classList.contains('hidden'),visible:!r.classList.contains('hidden'),share:!!r.querySelector('#copyLinkBtn'),compare:!!r.querySelector('#compareInput')};
+ }
  function footerOrder(){const f=document.querySelector('#siteFooter'),r=document.querySelector('.topic-related');return !!f&&!!r&&Boolean(r.compareDocumentPosition(f)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!document.getElementById('quizRoot')}
  for(const [width,mobile] of [[320,true],[768,false],[1440,false]]){
    for(const h of config){
@@ -152,6 +168,14 @@ try{
    const ai=await evaluate('('+articleInteract.toString()+')()');
    assert.deepEqual(ai.result,['Observe and communicate','Stop the hidden test or pressure','Clarify what you actually know','Prioritize your safety']);assert.ok(ai.reset&&ai.faq);assert.deepEqual(errors,[]);
    console.log('Soft auditing article Chromium',width,'layout, image, all four checker outcomes and FAQ verified');
+   await visit('/tests/what-kind-of-lover-are-you-test/',width,mobile);
+   const loverStart=await evaluate('('+loverQuizLayout.toString()+')()');
+   assert.equal(loverStart.h1,1);assert.equal(loverStart.duplicate,false);assert.equal(loverStart.options,4);assert.deepEqual(loverStart.bad,[],width+' lover quiz initial layout '+JSON.stringify(loverStart));assert.ok(loverStart.overflow<=3,JSON.stringify(loverStart));
+   const loverEnd=await evaluate('('+finishLoverQuiz.toString()+')()');
+   assert.deepEqual(loverEnd.steps,Array.from({length:15},(_,i)=>(i+1)+' / 15'));assert.ok(loverEnd.result?.includes('Lover')&&loverEnd.hidden&&loverEnd.visible&&loverEnd.share&&loverEnd.compare,JSON.stringify(loverEnd));
+   const loverResult=await evaluate('('+loverQuizLayout.toString()+')()');
+   assert.deepEqual(loverResult.bad,[],width+' lover quiz result layout '+JSON.stringify(loverResult));assert.ok(loverResult.overflow<=3,JSON.stringify(loverResult));assert.deepEqual(errors,[]);
+   console.log('Love personality quiz Chromium',width,'all 15 questions, back, result and responsive bounds verified');
    await visit('/tests/attachment-style/',width,mobile);
    assert.equal(await evaluate('('+footerOrder.toString()+')()'),true,'attachment-style footer order');
    console.log('Topic polish Chromium',width,'8 hubs, static and dynamic blog cards, combined filters, quiz footer verified');

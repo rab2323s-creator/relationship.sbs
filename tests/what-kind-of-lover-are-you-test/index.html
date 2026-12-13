@@ -119,12 +119,55 @@
   }
   </script>
 <link rel="stylesheet" href="/assets/topic-links.css">
+<style>
+/* Only the love personality test; shared quiz and site styles remain unchanged. */
+.lover-quiz-page #siteHeader .nav{min-width:0}
+.lover-quiz-page .lover-quiz-main{width:100%;max-width:940px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;min-width:0}
+.lover-quiz-page .lover-quiz-main>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.lover-quiz-page .lover-quiz-main .card{min-width:0;max-width:100%;padding:clamp(16px,3vw,26px)}
+.lover-quiz-page .lover-quiz-main .card:hover{transform:none}
+.lover-quiz-page .lover-quiz-main h1{font-size:clamp(27px,4vw,40px);line-height:1.16;margin:0 0 16px;text-wrap:balance}
+.lover-quiz-page .lover-quiz-main .prose p{line-height:1.75;color:var(--muted);margin:0 0 14px;max-width:none}
+.lover-quiz-page .lover-quiz-main .prose p:last-child{margin-bottom:0}
+.lover-quiz-page .lover-quiz-main .prose h2{line-height:1.3;margin:24px 0 10px}
+.lover-quiz-page .lover-quiz-main .prose h2:first-child{margin-top:0}
+.lover-quiz-page .lover-quiz-main .prose p a:not(.btn),.lover-quiz-page .lover-quiz-main .prose li a:not(.btn){color:var(--accent2);text-decoration:underline;text-underline-offset:.18em}
+.lover-quiz-page .lover-quiz-main .prose .small{font-size:13px}
+.lover-quiz-page #quizRoot{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.lover-quiz-page #quizRoot #quizCard{display:none!important}
+.lover-quiz-page #quizRoot #qText{font-size:clamp(19px,2.4vw,24px);line-height:1.45}
+.lover-quiz-page #quizRoot #opts{min-width:0;gap:12px}
+.lover-quiz-page #quizRoot #opts button{min-width:0;max-width:100%;min-height:48px;line-height:1.55;font:inherit;font-weight:650;white-space:normal;overflow-wrap:anywhere;padding:12px 14px;box-shadow:none}
+.lover-quiz-page #quizRoot #quizProgress{display:block;max-width:100%;accent-color:var(--accent2)}
+.lover-quiz-page #quizRoot #backBtn{min-height:44px}
+.lover-quiz-page #quizRoot #backBtn:disabled{opacity:.5;cursor:default}
+.lover-quiz-page #quizRoot #resultCard{line-height:1.65;scroll-margin-top:16px;min-width:0}
+.lover-quiz-page #quizRoot #resultCard .grid2{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.lover-quiz-page #quizRoot #resultCard .grid2>*{min-width:0;overflow-wrap:anywhere}
+.lover-quiz-page #quizRoot #resultCard>.grid2:has(> .mini > ul):not(:has(li)){display:none}
+.lover-quiz-page #quizRoot #resultCard #compareInput{min-width:0!important;width:100%;max-width:100%;flex:1 1 180px!important;min-height:44px;font-size:16px}
+.lover-quiz-page #quizRoot #resultCard .btn,.lover-quiz-page .lover-quiz-main .row .btn{min-width:0;max-width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere;text-align:center;display:inline-flex;align-items:center;justify-content:center;line-height:1.4}
+.lover-quiz-page .lover-quiz-main .topic-related{margin:0}
+.lover-quiz-page .lover-quiz-main #faqList>div{border-bottom:1px solid var(--line);padding:10px 0}
+.lover-quiz-page .lover-quiz-main #faqList>div:last-child{border-bottom:0;margin-bottom:0!important}
+@media(max-width:640px){
+ .lover-quiz-page #siteHeader .top .wrap{padding:14px 12px;gap:10px}
+ .lover-quiz-page #siteHeader .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .lover-quiz-page #siteHeader .nav a{min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;white-space:normal;overflow-wrap:anywhere;font-size:12px;line-height:1.25;padding:6px 4px}
+ .lover-quiz-page #siteHeader{min-height:154px}
+ .lover-quiz-page .lover-quiz-main{padding:14px 12px 28px;gap:14px}
+ .lover-quiz-page #quizRoot{gap:14px}
+ .lover-quiz-page #quizRoot #resultCard .row>.btn{flex:1 1 140px}
+ .lover-quiz-page #quizRoot #resultCard #compareInput{flex:1 1 100%!important}
+ .lover-quiz-page #siteFooter .row{min-width:0;overflow-wrap:anywhere}
+}
+</style>
 </head>
 
-<body>
+<body class="lover-quiz-page">
   <header id="siteHeader"></header>
 
-  <main class="wrap">
+  <main class="wrap lover-quiz-main">
     <section class="card prose">
       <h1>What Kind of Lover Are You? Love Personality Test</h1>
       <p>
@@ -138,7 +181,7 @@
       <p><strong>Quick to take. Easy to understand. No sign-up needed.</strong></p>
     </section>
 
-    <div id="quizRoot" data-slug="what-kind-of-lover-are-you-test"></div>
+    <div id="quizRoot" data-slug="what-kind-of-lover-are-you-test" role="region" aria-label="15-question love personality quiz"></div>
 <section class="card prose test-intro-upgrade"><h2>What this test is designed to help you notice</h2><p>This 15-question quiz is designed for self-reflection and fun with useful takeaways. It looks at how you show affection, handle closeness, respond to uncertainty, and move through relationships.</p><p class="small muted">Educational self-reflection only. Results describe patterns in your answers and are not a diagnosis.</p><div class="row" style="flex-wrap:wrap;"><a class="btn small secondary" href="/tests/love-language/">Love Language Test</a><a class="btn small secondary" href="/tests/attachment-style/">Attachment Style Test</a><a class="btn small secondary" href="/tests/conflict-style/">Conflict Style Test</a></div></section>
 
     <section class="card prose">
