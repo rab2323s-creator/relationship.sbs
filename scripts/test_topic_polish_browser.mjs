@@ -195,6 +195,22 @@ try{
    assert.equal(errand.count,25);assert.equal(errand.faq,12);assert.ok(errand.checks.every(Boolean)&&errand.checks.length===18&&errand.reset,JSON.stringify(errand));
    assert.ok(errand.overflow<=3&&errand.bad===0&&errand.h1===1&&errand.template,JSON.stringify(errand));assert.deepEqual(errors,[]);
    console.log('Choremance article Chromium',width,'layout, 18 generator combinations and FAQ verified');
+   await visit('/blog/solo-date-ideas/',width,mobile);
+   const solo=await evaluate(`(()=>{
+     const f=document.getElementById('solo-form'),r=document.getElementById('solo-result'),ideas=[...document.querySelectorAll('[data-solo-idea]')],checks=[];
+     for(const m of ['20','45','120'])for(const b of ['0','10','40'])for(const s of ['any','home','indoor','outdoor'])for(const v of ['any','quiet','creative','active']){
+       Object.assign(f.elements.minutes,{value:m});f.elements.budget.value=b;f.elements.setting.value=s;f.elements.mood.value=v;
+       const possible=ideas.filter(e=>+e.dataset.minutes<=+m&&+e.dataset.budget<=+b&&(s==='any'||e.dataset.setting===s)&&(v==='any'||e.dataset.mood===v));
+       f.requestSubmit();const item=ideas[Number(r.dataset.match)-1];checks.push(!r.hidden&&(possible.length?possible.includes(item):!r.dataset.match&&r.textContent.includes('No idea fits')));
+     }
+     f.reset();f.requestSubmit();const first=r.dataset.match;f.requestSubmit();const second=r.dataset.match;f.reset();
+     const bounds=document.querySelector('.article-content').getBoundingClientRect();
+     const bad=[...f.querySelectorAll('select,button')].filter(e=>{const b=e.getBoundingClientRect();return b.right>bounds.right+3||b.left<bounds.left-3}).length;
+     const img=document.querySelector('.article-figure img');
+     return {count:ideas.length,days:document.querySelectorAll('[data-solo-day]').length,faq:document.querySelectorAll('#faq .faq-item').length,checks:checks.length,all:checks.every(Boolean),cycle:first!==second,reset:r.hidden,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,bad,h1:document.querySelectorAll('h1').length,template:!!document.querySelector('.article-shell .article-layout .article-main .article-content'),image:img.complete&&img.naturalWidth===1200};
+   })()`);
+   assert.equal(solo.count,45);assert.equal(solo.days,30);assert.equal(solo.faq,14);assert.ok(solo.checks===144&&solo.all&&solo.cycle&&solo.reset,JSON.stringify(solo));assert.ok(solo.overflow<=3&&solo.bad===0&&solo.h1===1&&solo.template&&solo.image,JSON.stringify(solo));assert.deepEqual(errors,[]);
+   console.log('Solo date article Chromium',width,'144 filter combinations, 30-day plan and layout verified');
    await visit('/tests/attachment-style/',width,mobile);
    assert.equal(await evaluate('('+footerOrder.toString()+')()'),true,'attachment-style footer order');
    console.log('Topic polish Chromium',width,'8 hubs, static and dynamic blog cards, combined filters, quiz footer verified');

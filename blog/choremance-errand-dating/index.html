@@ -24,6 +24,23 @@
 <link rel="stylesheet" href="/article-ltr.css" />
 <link rel="stylesheet" href="/assets/topic-links.css">
 <style>
+.errand-date-page .article-layout,.errand-date-page .article-main,.errand-date-page .article-content,.errand-date-page .article-sidebar{min-width:0}
+.errand-date-page .article-content{overflow-wrap:anywhere}
+.errand-date-page .article-table-wrap{min-width:0;max-width:100%;overflow-x:auto}
+.errand-date-page .article-sidebar .sidebar-card--sticky{max-height:calc(100vh - 90px);overflow-y:auto}
+.errand-date-page .related-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.errand-date-page .related-card{min-width:0}
+.errand-date-page #siteHeader .nav{min-width:0}
+@media(max-width:900px){.errand-date-page .article-sidebar .sidebar-card--sticky{max-height:none;overflow:visible}}
+@media(max-width:768px){.errand-date-page .article-content .breadcrumb{white-space:normal;flex-wrap:wrap;overflow:visible}
+.errand-date-page .related-grid{display:block}}
+@media(max-width:640px){.errand-date-page #siteHeader .top .wrap{padding:14px 12px;gap:10px}
+.errand-date-page #siteHeader .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.errand-date-page #siteHeader .nav a{min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;white-space:normal;overflow-wrap:anywhere;font-size:12px;line-height:1.25;padding:6px 4px}
+.errand-date-page #siteHeader{min-height:154px}
+.errand-date-page #siteFooter .row{min-width:0;overflow-wrap:anywhere}}
+.errand-date-page #errand-form .btn.secondary{color:#222;border:1px solid #aaa;background:#fff}
+
 #errand-tool,#errand-form,#errand-result{min-width:0;max-width:100%;overflow-wrap:anywhere}
 #errand-form label{display:block;margin:0 0 6px}
 #errand-form select{display:block;width:100%;min-width:0;max-width:100%;min-height:44px;padding:8px 10px;border:1px solid #aaa;border-radius:4px;background:#fff;color:#222;font:inherit}
@@ -387,7 +404,7 @@
   ]
 }</script>
 </head>
-<body>
+<body class="errand-date-page">
 <header id="siteHeader"></header>
 <main class="article-shell">
 <div class="article-layout">
@@ -536,6 +553,7 @@
 <article class="related-card"><a href="/blog/mental-load-in-relationships/"><h3>The Mental Load in Relationships</h3><p>Recognize the planning and invisible labor behind everyday tasks.</p></a></article>
 <article class="related-card"><a href="/blog/love-language-explained/"><h3>Love Language Explained</h3><p>Explore acts of service and quality time without treating them as fixed labels.</p></a></article></div></section>
 
+<p>Prefer an activity for one rather than a shared errand? Try <a href="/blog/solo-date-ideas/"><strong>solo date ideas and DIY dating</strong></a> for independent plans, a 30-day challenge and a free suggestion tool.</p>
 <!-- TOPIC_LINKS_START -->
 <section class="topic-related" aria-label="Related guides and self-reflection"><h2>Related guides and self-reflection</h2><ul><li><a href="/blog/second-date-ideas/">Second Date Ideas</a></li><li><a href="/blog/cheap-first-date-ideas/">Cheap First Date Ideas</a></li></ul></section>
 <!-- TOPIC_LINKS_END -->

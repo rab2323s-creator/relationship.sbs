@@ -3,6 +3,18 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "solo-date-ideas",
+  title: "45 Solo Date Ideas: How to Date Yourself and Enjoy Your Own Company",
+  excerpt: "Looking for solo date ideas? Try 45 free, cheap, cozy and adventurous self-dates, a 30-day challenge and a free idea generator for your mood and budget.",
+  date: "2026-12-14",
+  readingMinutes: 31,
+  tags: ["Solo Date Ideas","How to Date Yourself","Self Date Ideas","Solo Date Meaning","DIY Dating","Solo Date Ideas at Home","Cheap Solo Dates","Solo Valentine's Day"],
+  category: "Dating & Relationships",
+  cover: "/assets/images/blog/solo-date-ideas/the-table-for-one.svg",
+  featured: true
+},
+
+{
   slug: "choremance-errand-dating",
   title: "What Is Choremance? 25 Errand Date Ideas & the Practical Love Trend",
   excerpt: "What is choremance in dating? Try 25 fun errand date ideas, from grocery shopping to IKEA, spot signs of compatibility, and find your perfect low-cost date.",
