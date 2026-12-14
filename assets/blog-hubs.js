@@ -4,6 +4,7 @@ window.BLOG_HUBS = [
     "slug": "dating-advice",
     "name": "Dating & Attraction",
     "articles": [
+      "choremance-errand-dating",
       "soft-auditing-in-dating",
       "3-3-3-rule-in-dating",
       "zombieing-in-dating",
@@ -45,6 +46,7 @@ window.BLOG_HUBS = [
     "slug": "love-and-friendship",
     "name": "Love, Romance & Friendship",
     "articles": [
+      "solo-date-ideas",
       "lavender-marriage-meaning",
       "platonic-date-meaning",
       "birthday-wishes-for-boyfriend",
