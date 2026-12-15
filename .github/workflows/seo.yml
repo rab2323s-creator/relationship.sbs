@@ -11,6 +11,39 @@ permissions:
   contents: write
 
 jobs:
+  valentine-sync-generated-temporary:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'editorial/valentines-day-gifts-2027'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Generate and verify static editorial output
+        run: |
+          node scripts/generate_blog_hubs.mjs --write
+          python scripts/generate_topic_links.py --write
+          python scripts/generate_sitemap.py --write
+          node scripts/generate_blog_hubs.mjs --check
+          python scripts/generate_topic_links.py --check
+      - name: Commit only generated files to the editorial branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blog/ tests/ assets/blog-hubs.js sitemap.xml
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "SEO: synchronize generated Valentine guide directories and links"
+          git push origin HEAD:refs/heads/editorial/valentines-day-gifts-2027
+
   valentine-guide-focused:
     runs-on: ubuntu-latest
     timeout-minutes: 8
