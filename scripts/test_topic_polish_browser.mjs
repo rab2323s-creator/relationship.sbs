@@ -230,6 +230,19 @@ try{
    })()`);
    assert.deepEqual(ace.issues,[],JSON.stringify(ace));assert.ok(ace.overflow<=3&&ace.h1===1&&ace.questions===20&&ace.faq===14,JSON.stringify(ace));assert.deepEqual(errors,[]);
    console.log('Asexual spectrum quiz Chromium',width,'all six complete result paths, back, reset and layout verified');
+   await visit('/blog/valentines-day-gifts/',width,mobile);
+   const vg=await evaluate(`(()=>{
+     const f=document.getElementById('vg-form'),r=document.getElementById('vg-result'),items=[...document.querySelectorAll('[data-gift]')],order={today:0,week:1,order:2},issues=[];let checks=0;
+     for(const b of ['0','15','25','50','100'])for(const s of ['any','new','established','distance'])for(const l of ['today','week','order'])for(const i of ['any','food','creative'])for(const p of ['any','time','words']){
+       f.elements.budget.value=b;f.elements.stage.value=s;f.elements.lead.value=l;f.elements.interest.value=i;f.elements.preference.value=p;f.requestSubmit();
+       const matched=[...r.querySelectorAll('[data-gift-match]')];if(r.hidden||!matched.length||matched.length>3||matched.some(e=>{const x=items[+e.dataset.giftMatch-1];return !x||+x.dataset.budget>+b||order[x.dataset.lead]>order[l]||(s!=='any'&&x.dataset.stage!=='any'&&x.dataset.stage!==s)||e.querySelector('a').getAttribute('href')!=='#'+x.id}))issues.push([b,s,l,i,p]);checks++;
+     }
+     f.reset();const bounds=document.querySelector('.article-content').getBoundingClientRect();const bad=[...f.querySelectorAll('select,button')].filter(e=>{const q=e.getBoundingClientRect();return q.right>bounds.right+3||q.left<bounds.left-3}).length;
+     const image=document.querySelector('.article-figure img');
+     return {count:items.length,faq:document.querySelectorAll('#faq .faq-item').length,checks,issues,reset:r.hidden,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,bad,h1:document.querySelectorAll('h1').length,image:image.complete&&image.naturalWidth===1200};
+   })()`);
+   assert.equal(vg.count,50);assert.equal(vg.faq,16);assert.equal(vg.checks,540);assert.deepEqual(vg.issues,[]);assert.ok(vg.reset&&vg.overflow<=3&&vg.bad===0&&vg.h1===1&&vg.image,JSON.stringify(vg));assert.deepEqual(errors,[]);
+   console.log('Valentine gift guide Chromium',width,'540 filter combinations, 50 gifts and responsive layout verified');
    await visit('/tests/attachment-style/',width,mobile);
    assert.equal(await evaluate('('+footerOrder.toString()+')()'),true,'attachment-style footer order');
    console.log('Topic polish Chromium',width,'8 hubs, static and dynamic blog cards, combined filters, quiz footer verified');
