@@ -129,7 +129,9 @@
         "in-love-with-same-sex-best-friend",
         "aromantic-vs-asexual"
       ],
-      "tests": []
+      "tests": [
+        "am-i-asexual-quiz"
+      ]
     },
     {
       "name": "Attachment styles",

@@ -211,6 +211,25 @@ try{
    })()`);
    assert.equal(solo.count,45);assert.equal(solo.days,30);assert.equal(solo.faq,14);assert.ok(solo.checks===144&&solo.all&&solo.cycle&&solo.reset,JSON.stringify(solo));assert.ok(solo.overflow<=3&&solo.bad===0&&solo.h1===1&&solo.template&&solo.image,JSON.stringify(solo));assert.deepEqual(errors,[]);
    console.log('Solo date article Chromium',width,'144 filter combinations, 30-day plan and layout verified');
+   await visit('/tests/am-i-asexual-quiz/',width,mobile);
+   const ace=await evaluate(`(()=>{
+     const root=document.getElementById('asexualQuiz'),model=window.AsexualReflectionModel,issues=[];
+     const start=root.querySelector('.sc-question');if(!start||root.querySelectorAll('.sc-choice').length!==5)issues.push('first question');
+     const button=root.querySelector('.sc-choice');if(button.getBoundingClientRect().height<44)issues.push('touch size');
+     root.querySelectorAll('.sc-choice')[0].click();root.querySelector('.sc-back').click();if(!root.textContent.includes('Question 1 of 20')||!root.querySelector('.sc-choice-selected'))issues.push('back');
+     const patterns=[[3,3,4,0,0,'little'],[2,2,1,0,0,'rare'],[1,2,3,0,0,'bond'],[0,0,0,3,3,'familiar'],[0,3,1,0,0,'mixed'],[4,4,4,4,4,'exploring']];
+     const keys=['attraction','frequency','bond','desire','pressure'];
+     for(const p of patterns){
+       for(let i=0;i<20;i++){if(!root.textContent.includes('Question '+(i+1)+' of 20'))issues.push('step '+i);const choice=p[keys.indexOf(model.questions[i].domain)];root.querySelectorAll('.sc-choice')[choice].click();}
+       const r=root.querySelector('.sc-results');if(!r||r.dataset.pattern!==p[5])issues.push('profile '+p[5]);
+       if(root.querySelectorAll('.sc-dimension').length!==5)issues.push('dimensions');
+       if(document.documentElement.scrollWidth>document.documentElement.clientWidth+3)issues.push('result overflow '+p[5]);
+       root.querySelectorAll('.sc-result-actions button')[1].click();if(!root.textContent.includes('Question 1 of 20')||root.querySelector('.sc-choice-selected'))issues.push('reset');
+     }
+     return {issues,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,h1:document.querySelectorAll('h1').length,questions:model.questions.length,faq:document.querySelectorAll('#faq .ar-faq').length};
+   })()`);
+   assert.deepEqual(ace.issues,[],JSON.stringify(ace));assert.ok(ace.overflow<=3&&ace.h1===1&&ace.questions===20&&ace.faq===14,JSON.stringify(ace));assert.deepEqual(errors,[]);
+   console.log('Asexual spectrum quiz Chromium',width,'all six complete result paths, back, reset and layout verified');
    await visit('/tests/attachment-style/',width,mobile);
    assert.equal(await evaluate('('+footerOrder.toString()+')()'),true,'attachment-style footer order');
    console.log('Topic polish Chromium',width,'8 hubs, static and dynamic blog cards, combined filters, quiz footer verified');

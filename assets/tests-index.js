@@ -1,6 +1,16 @@
 /* tests-index.js — lightweight home index */
 window.TEST_INDEX = [
 {
+  "id": "am_i_asexual_reflection",
+  "slug": "am-i-asexual-quiz",
+  "title": "Am I Asexual? Free 20-Question Asexual Spectrum Quiz",
+  "blurb": "20 private questions, five independent answer indicators and detailed reflection on sexual attraction, emotional bonds, libido and ace-spectrum experiences. No identity verdict.",
+  "time": "5 min",
+  "guide": "/blog/aromantic-vs-asexual/",
+  "intent": "quiz"
+},
+
+{
   "id": "parasocial_relationship_reflection",
   "slug": "parasocial-relationship-quiz",
   "title": "Am I in a Parasocial Relationship? Free 16-Question Quiz",
