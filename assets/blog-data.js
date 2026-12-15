@@ -3,6 +3,18 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "valentines-day-gifts",
+  title: "50 Best Valentine's Day Gifts for Him and Her (2027)",
+  excerpt: "Find 50 thoughtful Valentine's Day gifts for your boyfriend, girlfriend or spouse: unique, romantic, DIY and last-minute ideas, plus a free gift finder.",
+  date: "2026-12-15",
+  readingMinutes: 30,
+  tags: ["Valentine's Day Gifts 2027","Valentine's Day Gifts for Him","Valentine's Day Gifts for Her","Valentine's Day Gifts for Boyfriend","Valentine's Day Gifts for Girlfriend","Cheap Valentine's Day Gifts","DIY Valentine's Day Gifts","Long Distance Valentine's Day Gifts","Last Minute Valentine's Day Gifts"],
+  category: "Romantic Gifts & Relationships",
+  cover: "/assets/images/blog/valentines-day-gifts/valentines-day-gifts-2027.svg",
+  featured: true
+},
+
+{
   slug: "solo-date-ideas",
   title: "45 Solo Date Ideas: How to Date Yourself and Enjoy Your Own Company",
   excerpt: "Looking for solo date ideas? Try 45 free, cheap, cozy and adventurous self-dates, a 30-day challenge and a free idea generator for your mood and budget.",

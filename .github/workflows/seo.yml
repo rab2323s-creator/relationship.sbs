@@ -11,6 +11,27 @@ permissions:
   contents: write
 
 jobs:
+  valentine-guide-focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Generate static directories for browser preflight
+        run: |
+          node scripts/generate_blog_hubs.mjs --write
+          python scripts/generate_topic_links.py --write
+          python scripts/generate_sitemap.py --write
+      - name: Real Chromium preflight at mobile and desktop widths
+        run: node scripts/test_topic_polish_browser.mjs
+
   ex-reconciliation-focused:
     runs-on: ubuntu-latest
     timeout-minutes: 5
