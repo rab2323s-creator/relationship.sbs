@@ -257,6 +257,20 @@ try{
    })()`);
    assert.equal(ca.count,15);assert.equal(ca.faq,16);assert.equal(ca.checks,30);assert.deepEqual(ca.issues,[]);assert.ok(ca.reset&&ca.overflow<=3&&ca.bad===0&&ca.h1===1&&ca.image,JSON.stringify(ca));assert.deepEqual(errors,[]);
    console.log('Couples apps Chromium',width,'30 filter combinations, 15 app profiles and responsive layout verified');
+   await visit('/blog/romantic-experience-gifts/',width,mobile);
+   const eg=await evaluate(`(()=>{
+     const f=document.getElementById('eg-form'),r=document.getElementById('eg-result'),items=[...document.querySelectorAll('[data-experience]')],order={short:0,half:1,day:2,overnight:3},issues=[];let checks=0;
+     for(const b of ['0','50','100','500'])for(const i of ['any','food','adventure','remote'])for(const o of ['any','new','milestone','distance'])for(const d of ['short','overnight'])for(const l of ['today','advance']){
+       f.elements.budget.value=b;f.elements.interest.value=i;f.elements.occasion.value=o;f.elements.duration.value=d;f.elements.lead.value=l;f.requestSubmit();
+       const possible=items.filter(x=>+x.dataset.min<=+b&&order[x.dataset.duration]<=order[d]&&(l==='advance'||x.dataset.lead==='today')&&(o==='any'||(o==='distance'?x.dataset.occasion==='distance'||x.dataset.interest==='flexible':x.dataset.occasion==='any'||(o==='milestone'&&x.dataset.occasion==='milestone'))));
+       const exact=possible.filter(x=>i==='any'||x.dataset.interest===i);const matched=[...r.querySelectorAll('[data-experience-match]')];
+       if(r.hidden||matched.length>3||(possible.length&&!matched.length)||(!possible.length&&matched.length)||matched.some(z=>{const x=items[+z.dataset.experienceMatch-1];return !x||!(exact.length?exact:possible).includes(x)||z.querySelector('a').getAttribute('href')!=='#'+x.id||(+x.dataset.max>+b&&!z.textContent.includes('exceeds your budget'))}))issues.push([b,i,o,d,l]);checks++;
+     }
+     f.reset();const bounds=document.querySelector('.article-content').getBoundingClientRect();const bad=[...f.querySelectorAll('select,button')].filter(e=>{const q=e.getBoundingClientRect();return q.right>bounds.right+3||q.left<bounds.left-3}).length;const image=document.querySelector('.article-figure img');
+     return {count:items.length,faq:document.querySelectorAll('#faq .faq-item').length,checks,issues,reset:r.hidden,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,bad,h1:document.querySelectorAll('h1').length,image:image.complete&&image.naturalWidth===1200};
+   })()`);
+   assert.equal(eg.count,50);assert.equal(eg.faq,17);assert.equal(eg.checks,256);assert.deepEqual(eg.issues,[]);assert.ok(eg.reset&&eg.overflow<=3&&eg.bad===0&&eg.h1===1&&eg.image,JSON.stringify(eg));assert.deepEqual(errors,[]);
+   console.log('Experience gifts Chromium',width,'256 filter combinations, 50 ideas and responsive layout verified');
    await visit('/tests/attachment-style/',width,mobile);
    assert.equal(await evaluate('('+footerOrder.toString()+')()'),true,'attachment-style footer order');
    console.log('Topic polish Chromium',width,'8 hubs, static and dynamic blog cards, combined filters, quiz footer verified');

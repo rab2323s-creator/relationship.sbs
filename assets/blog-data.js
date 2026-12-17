@@ -3,6 +3,18 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "romantic-experience-gifts",
+  title: "50 Best Experience Gifts for Couples: Romantic Ideas for 2027",
+  excerpt: "Find 50 romantic experience gifts for him, her or couples: cooking classes, spa days, getaways and unique adventures. Compare budgets and find your perfect gift.",
+  date: "2026-12-17",
+  readingMinutes: 32,
+  tags: ["Experience Gifts for Couples","Romantic Experience Gifts","Experience Gifts for Him","Experience Gifts for Her","Anniversary Experience Gifts","Valentine's Day Experience Gifts","Experience Gifts Under $100","Non-Material Gifts"],
+  category: "Romantic Gifts & Relationships",
+  cover: "/assets/images/blog/romantic-experience-gifts/romantic-experience-gifts.svg",
+  featured: true
+},
+
+{
   slug: "best-apps-for-couples",
   title: "15 Best Apps for Couples in 2027: Free & Paid",
   excerpt: "Compare 15 couples apps for communication, long-distance love, games and shared calendars. See free features, prices, privacy tips and find your best fit.",
