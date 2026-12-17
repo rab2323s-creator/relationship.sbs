@@ -46,6 +46,7 @@ window.BLOG_HUBS = [
     "slug": "love-and-friendship",
     "name": "Love, Romance & Friendship",
     "articles": [
+      "personalized-love-story-gifts",
       "romantic-experience-gifts",
       "valentines-day-gifts",
       "solo-date-ideas",
