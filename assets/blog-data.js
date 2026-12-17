@@ -3,6 +3,18 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "best-apps-for-couples",
+  title: "15 Best Apps for Couples in 2027: Free & Paid",
+  excerpt: "Compare 15 couples apps for communication, long-distance love, games and shared calendars. See free features, prices, privacy tips and find your best fit.",
+  date: "2026-12-17",
+  readingMinutes: 25,
+  tags: ["Best Apps for Couples","Couples Apps 2027","Free Apps for Couples","Relationship Apps","Couples Communication Apps","Long Distance Couples Apps","Shared Calendar Apps","Couples Games Apps"],
+  category: "Dating & Relationships",
+  cover: "/assets/images/blog/best-apps-for-couples/couples-apps-comparison.svg",
+  featured: true
+},
+
+{
   slug: "valentines-day-gifts",
   title: "50 Best Valentine's Day Gifts for Him and Her (2027)",
   excerpt: "Find 50 thoughtful Valentine's Day gifts for your boyfriend, girlfriend or spouse: unique, romantic, DIY and last-minute ideas, plus a free gift finder.",

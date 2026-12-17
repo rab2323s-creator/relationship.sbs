@@ -243,6 +243,20 @@ try{
    })()`);
    assert.equal(vg.count,50);assert.equal(vg.faq,16);assert.equal(vg.checks,540);assert.deepEqual(vg.issues,[]);assert.ok(vg.reset&&vg.overflow<=3&&vg.bad===0&&vg.h1===1&&vg.image,JSON.stringify(vg));assert.deepEqual(errors,[]);
    console.log('Valentine gift guide Chromium',width,'540 filter combinations, 50 gifts and responsive layout verified');
+   await visit('/blog/best-apps-for-couples/',width,mobile);
+   const ca=await evaluate(`(()=>{
+     const f=document.getElementById('ca-form'),r=document.getElementById('ca-result'),items=[...document.querySelectorAll('[data-app]')],issues=[];let checks=0;
+     for(const g of ['any','communication','connection','fun','planning'])for(const s of ['any','together','distance'])for(const b of ['free','paid']){
+       f.elements.goal.value=g;f.elements.situation.value=s;f.elements.budget.value=b;f.requestSubmit();
+       const matched=[...r.querySelectorAll('[data-app-match]')];
+       if(r.hidden||!matched.length||matched.length>3||matched.some(e=>{const x=items[+e.dataset.appMatch-1];return !x||(b==='free'&&x.dataset.free==='limited')||(g!=='any'&&x.dataset.goal!==g)||e.querySelector('a').getAttribute('href')!=='#'+x.id}))issues.push([g,s,b]);checks++;
+     }
+     f.reset();const bounds=document.querySelector('.article-content').getBoundingClientRect();const bad=[...f.querySelectorAll('select,button')].filter(e=>{const q=e.getBoundingClientRect();return q.right>bounds.right+3||q.left<bounds.left-3}).length;
+     const image=document.querySelector('.article-figure img');
+     return {count:items.length,faq:document.querySelectorAll('#faq .faq-item').length,checks,issues,reset:r.hidden,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,bad,h1:document.querySelectorAll('h1').length,image:image.complete&&image.naturalWidth===1200};
+   })()`);
+   assert.equal(ca.count,15);assert.equal(ca.faq,16);assert.equal(ca.checks,30);assert.deepEqual(ca.issues,[]);assert.ok(ca.reset&&ca.overflow<=3&&ca.bad===0&&ca.h1===1&&ca.image,JSON.stringify(ca));assert.deepEqual(errors,[]);
+   console.log('Couples apps Chromium',width,'30 filter combinations, 15 app profiles and responsive layout verified');
    await visit('/tests/attachment-style/',width,mobile);
    assert.equal(await evaluate('('+footerOrder.toString()+')()'),true,'attachment-style footer order');
    console.log('Topic polish Chromium',width,'8 hubs, static and dynamic blog cards, combined filters, quiz footer verified');
