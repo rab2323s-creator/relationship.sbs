@@ -101,6 +101,7 @@ window.BLOG_HUBS = [
     "slug": "relationship-communication",
     "name": "Communication & Intimacy",
     "articles": [
+      "best-apps-for-couples",
       "emotional-invalidation-in-relationships",
       "how-to-apologize-to-your-partner",
       "resentment-in-relationships",
