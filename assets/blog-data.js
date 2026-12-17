@@ -3,6 +3,18 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "personalized-love-story-gifts",
+  title: "25 Personalized Love Story Gifts for Couples",
+  excerpt: "Turn your love story into a custom book, song, animated film or couple portrait. Explore 25 personal gift ideas and find the right one for your budget.",
+  date: "2026-12-17",
+  readingMinutes: 28,
+  tags: ["Personalized Love Story Gifts","Personalized Love Story Book","Custom Love Song Gift","Custom Love Story Video","Animated Love Story","Personalized Anniversary Gifts","Custom Couple Portrait","Personalized Gifts for Couples"],
+  category: "Romantic Gifts & Relationships",
+  cover: "/assets/images/blog/personalized-love-story-gifts/love-story-gifts.svg",
+  featured: true
+},
+
+{
   slug: "romantic-experience-gifts",
   title: "50 Best Experience Gifts for Couples: Romantic Ideas for 2027",
   excerpt: "Find 50 romantic experience gifts for him, her or couples: cooking classes, spa days, getaways and unique adventures. Compare budgets and find your perfect gift.",

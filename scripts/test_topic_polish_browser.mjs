@@ -271,6 +271,20 @@ try{
    })()`);
    assert.equal(eg.count,50);assert.equal(eg.faq,17);assert.equal(eg.checks,256);assert.deepEqual(eg.issues,[]);assert.ok(eg.reset&&eg.overflow<=3&&eg.bad===0&&eg.h1===1&&eg.image,JSON.stringify(eg));assert.deepEqual(errors,[]);
    console.log('Experience gifts Chromium',width,'256 filter combinations, 50 ideas and responsive layout verified');
+   await visit('/blog/personalized-love-story-gifts/',width,mobile);
+   const ls=await evaluate(`(()=>{
+     const f=document.getElementById('ls-form'),r=document.getElementById('ls-result'),items=[...document.querySelectorAll('[data-story-gift]')],order={today:0,week:1,custom:2},issues=[];let checks=0;
+     for(const b of ['0','25','50','100','250','500'])for(const g of ['any','book','song','film','art','mixed'])for(const l of ['today','week','custom'])for(const t of ['any','sentimental','playful','adventure']){
+       f.elements.budget.value=b;f.elements.format.value=g;f.elements.lead.value=l;f.elements.tone.value=t;f.requestSubmit();
+       const possible=items.filter(x=>+x.dataset.min<=+b&&order[x.dataset.lead]<=order[l]);const exact=possible.filter(x=>g==='any'||x.dataset.format===g);const matched=[...r.querySelectorAll('[data-story-match]')];
+       if(r.hidden||matched.length>3||(possible.length&&!matched.length)||(!possible.length&&matched.length)||matched.some(z=>{const x=items[+z.dataset.storyMatch-1];return !x||!(exact.length?exact:possible).includes(x)||z.querySelector('a').getAttribute('href')!=='#'+x.id||(+x.dataset.max>+b&&!z.textContent.includes('exceeds your budget'))}))issues.push([b,g,l,t]);checks++;
+     }
+     f.reset();const bounds=document.querySelector('.article-content').getBoundingClientRect();const bad=[...f.querySelectorAll('select,button')].filter(e=>{const q=e.getBoundingClientRect();return q.right>bounds.right+3||q.left<bounds.left-3}).length;const image=document.querySelector('.article-figure img');
+     const external=[...document.querySelectorAll('.article-content a[href]')].filter(x=>/^https?:/.test(x.getAttribute('href'))&&x.origin!==location.origin).length;
+     return {count:items.length,faq:document.querySelectorAll('#faq .faq-item').length,checks,issues,reset:r.hidden,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,bad,h1:document.querySelectorAll('h1').length,image:image.complete&&image.naturalWidth===1200,external,contact:!!document.querySelector('#partnership a[href="/contact/"]')};
+   })()`);
+   assert.equal(ls.count,25);assert.equal(ls.faq,17);assert.equal(ls.checks,432);assert.deepEqual(ls.issues,[]);assert.ok(ls.reset&&ls.overflow<=3&&ls.bad===0&&ls.h1===1&&ls.image&&ls.external===0&&ls.contact,JSON.stringify(ls));assert.deepEqual(errors,[]);
+   console.log('Love story gifts Chromium',width,'432 filter combinations, 25 ideas, no external links and responsive layout verified');
    await visit('/tests/attachment-style/',width,mobile);
    assert.equal(await evaluate('('+footerOrder.toString()+')()'),true,'attachment-style footer order');
    console.log('Topic polish Chromium',width,'8 hubs, static and dynamic blog cards, combined filters, quiz footer verified');
