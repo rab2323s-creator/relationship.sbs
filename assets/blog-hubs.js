@@ -46,6 +46,7 @@ window.BLOG_HUBS = [
     "slug": "love-and-friendship",
     "name": "Love, Romance & Friendship",
     "articles": [
+      "romantic-experience-gifts",
       "valentines-day-gifts",
       "solo-date-ideas",
       "lavender-marriage-meaning",
