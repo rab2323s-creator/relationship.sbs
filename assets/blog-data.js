@@ -3,6 +3,24 @@
 
 window.BLOG_POSTS = [
 {
+  "slug": "why-am-i-always-single",
+  "title": "Why Am I Always Single? 12 Reasons & What to Do",
+  "excerpt": "Wondering why you're always single? Explore 12 possible reasons, from fear of intimacy to dating patterns, and build a practical 30-day plan.",
+  "date": "2026-12-18",
+  "readingMinutes": 10,
+  "tags": [
+    "Singlehood",
+    "Dating Patterns",
+    "Fear of Intimacy",
+    "Emotional Availability",
+    "Relationship Readiness"
+  ],
+  "category": "Dating & Relationships",
+  "cover": "/assets/og/relationship-tests-tools-guides.webp",
+  "featured": true
+},
+
+{
   slug: "feeling-like-a-parent-to-your-partner",
   title: "Feeling Like a Parent to Your Partner? 9 Signs and How to Stop",
   excerpt: "Recognize a parent-child relationship dynamic, understand its impact on attraction and try a practical 14-day reset.",
