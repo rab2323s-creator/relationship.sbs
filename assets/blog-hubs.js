@@ -117,7 +117,8 @@ window.BLOG_HUBS = [
       "emotionally-exhausted-in-a-relationship",
       "fair-fighting-rules",
       "communication-needs",
-      "emotional-safety-in-relationships"
+      "emotional-safety-in-relationships",
+      "feeling-like-a-parent-to-your-partner"
     ]
   },
   {
