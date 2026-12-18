@@ -3,21 +3,21 @@
 
 window.BLOG_POSTS = [
 {
-  "slug": "why-am-i-always-single",
-  "title": "Why Am I Always Single? 12 Reasons & What to Do",
-  "excerpt": "Wondering why you're always single? Explore 12 possible reasons, from fear of intimacy to dating patterns, and build a practical 30-day plan.",
-  "date": "2026-12-18",
-  "readingMinutes": 10,
-  "tags": [
+  slug: "why-am-i-always-single",
+  title: "Why Am I Always Single? 12 Reasons & What to Do",
+  excerpt: "Wondering why you're always single? Explore 12 possible reasons, from fear of intimacy to dating patterns, and build a practical 30-day plan.",
+  date: "2026-12-18",
+  readingMinutes: 10,
+  tags: [
     "Singlehood",
     "Dating Patterns",
     "Fear of Intimacy",
     "Emotional Availability",
     "Relationship Readiness"
   ],
-  "category": "Dating & Relationships",
-  "cover": "/assets/og/relationship-tests-tools-guides.webp",
-  "featured": true
+  category: "Dating & Relationships",
+  cover: "/assets/og/relationship-tests-tools-guides.webp",
+  featured: true
 },
 
 {
