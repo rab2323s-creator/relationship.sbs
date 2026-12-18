@@ -3,6 +3,23 @@
 
 window.BLOG_POSTS = [
 {
+  "slug": "feeling-like-a-parent-to-your-partner",
+  "title": "Feeling Like a Parent to Your Partner? 9 Signs and How to Stop",
+  "excerpt": "Recognize a parent-child relationship dynamic, understand its impact on attraction and try a practical 14-day reset.",
+  "date": "2026-12-18",
+  "readingMinutes": 9,
+  "tags": [
+    "Parent-Child Dynamic",
+    "Mental Load",
+    "Relationship Roles",
+    "Healthy Boundaries"
+  ],
+  "category": "Relationships",
+  "cover": "/assets/og/relationship-tests-tools-guides.webp",
+  "featured": true
+},
+
+{
   slug: "personalized-love-story-gifts",
   title: "25 Personalized Love Story Gifts for Couples",
   excerpt: "Turn your love story into a custom book, song, animated film or couple portrait. Explore 25 personal gift ideas and find the right one for your budget.",
