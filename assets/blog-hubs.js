@@ -195,7 +195,8 @@ window.BLOG_HUBS = [
       "how-to-get-over-a-breakup",
       "why-you-miss-someone-who-was-bad-for-you",
       "why-does-my-ex-watch-my-stories-but-never-text-me",
-      "no-contact-after-breakup"
+      "no-contact-after-breakup",
+      "how-to-break-up-with-someone-you-love"
     ]
   },
   {
