@@ -2,7 +2,9 @@
 // Blog posts index (Static JSON-like data)
 
 window.BLOG_POSTS = [
-{slug: "how-to-break-up-with-someone-you-love", title: "How to Break Up With Someone You Love: When Love Isn't Enough", excerpt: "Learn how to break up with someone you still love, decide if leaving is right, find the words to say, and cope with guilt without giving false hope.", date: "2026-12-21", readingMinutes: 15, tags: ["Breakups","Relationship Psychology","Emotional Attachment"], category: "Relationship Psychology", cover: "/assets/images/blog/how-to-break-up-with-someone-you-love/two-cups-at-dawn.svg", featured: true},
+{
+  slug: "how-to-break-up-with-someone-you-love",
+  title: "How to Break Up With Someone You Love: When Love Isn't Enough", excerpt: "Learn how to break up with someone you still love, decide if leaving is right, find the words to say, and cope with guilt without giving false hope.", date: "2026-12-21", readingMinutes: 15, tags: ["Breakups","Relationship Psychology","Emotional Attachment"], category: "Relationship Psychology", cover: "/assets/images/blog/how-to-break-up-with-someone-you-love/two-cups-at-dawn.svg", featured: true},
 
 {
   slug: "why-am-i-always-single",
