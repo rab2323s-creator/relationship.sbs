@@ -418,6 +418,14 @@
         "ai-dating-bots"
       ],
       "tests": []
+    },
+    {
+      "name": "Sexual frequency and relationships",
+      "articles": [
+        "how-often-should-couples-have-sex"
+      ],
+      "tests": []
     }
   ]
 }
+
