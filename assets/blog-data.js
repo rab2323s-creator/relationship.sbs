@@ -3,6 +3,15 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "how-often-should-couples-have-sex",
+  title: "How Often Should Couples Have Sex? What's Normal at Every Age?",
+  excerpt: "What research says about sexual frequency, age and marriage—and how to find a rhythm that respects both partners.",
+  date: "2026-12-25", readingMinutes: 12,
+  tags: ["Intimacy", "Sexual Health", "Relationships"], category: "Relationships",
+  cover: "/assets/og/intimacy-changes-long-term-relationships.webp", featured: false
+},
+
+{
   slug: "how-to-break-up-with-someone-you-love",
   title: "How to Break Up With Someone You Love: When Love Isn't Enough", excerpt: "Learn how to break up with someone you still love, decide if leaving is right, find the words to say, and cope with guilt without giving false hope.", date: "2026-12-21", readingMinutes: 15, tags: ["Breakups","Relationship Psychology","Emotional Attachment"], category: "Relationship Psychology", cover: "/assets/images/blog/how-to-break-up-with-someone-you-love/breaking-up-with-someone-you-love.webp", featured: true},
 
