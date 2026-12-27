@@ -3,6 +3,15 @@
 
 window.BLOG_POSTS = [
 {
+  slug: "how-to-save-a-marriage",
+  title: "How to Save a Marriage: 10 Proven Ways to Rebuild Love, Trust, and Connection",
+  excerpt: "Learn 10 ways to rebuild love, trust and connection in your marriage, with a practical 30-day plan and guidance on when to seek help.",
+  date: "2026-12-27", readingMinutes: 17,
+  tags: ["Marriage", "Communication", "Trust", "Emotional Intimacy"], category: "Relationships",
+  cover: "/assets/og/emotional-safety-in-relationships-quiet-distance.webp", featured: false
+},
+
+{
   slug: "how-often-should-couples-have-sex",
   title: "How Often Should Couples Have Sex? What's Normal at Every Age?",
   excerpt: "What research says about sexual frequency, age and marriage—and how to find a rhythm that respects both partners.",
